@@ -1,0 +1,340 @@
+#sheet {
+  width: min(560px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid #ffffff1c;
+  color: #eef1ec;
+  background: #0a0e11f7;
+  font: 14px/1.4 system-ui, sans-serif;
+  display: none;
+  grid-template-rows: auto 1fr;
+}
+#sheet[open] {
+  display: grid;
+}
+#sheet::backdrop {
+  background: none;
+}
+/* Judge sliders against the match, not against the menu that opened them. */
+body:has(#sheet[open]) :is(#desk.sheet, #command) {
+  visibility: hidden;
+}
+#sheet header {
+  position: static;
+  padding: 26px 32px 14px;
+}
+#sheet h1 {
+  margin: 0;
+  font: 800 38px/1 Barlow;
+}
+#sheet h2 {
+  margin: 0;
+  font: 800 28px/1.1 Barlow;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#sheet h3 {
+  margin: 0 0 8px;
+  font: 600 20px/1.2 Barlow;
+  color: #ffb27d;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#sheet h3 em {
+  font: 13px system-ui;
+  color: #b7c0c2;
+  margin-left: 8px;
+}
+#sheet p {
+  font-size: 14px;
+  color: #b7c0c2;
+  margin: 8px 0;
+  max-width: none;
+}
+.sheetBody {
+  overflow-y: auto;
+  padding: 0 32px;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  user-select: none;
+}
+#sheet nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 8px 0 12px;
+  background: #0a0e11;
+}
+#sheet nav button {
+  width: auto;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 16px Barlow;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #c4cccd;
+}
+#sheet nav button:hover {
+  color: #fff;
+}
+#sheet section {
+  padding: 18px 0 22px;
+  scroll-margin-top: 52px;
+}
+#sheet label {
+  display: grid;
+  grid-template-columns: 1fr 246px;
+  align-items: center;
+  gap: 16px;
+  min-height: 42px;
+  text-transform: none;
+  letter-spacing: 0;
+  font: inherit;
+  color: inherit;
+  border-bottom: 1px solid #ffffff12;
+}
+#sheet label.disabled {
+  opacity: 0.4;
+}
+#sheet small {
+  display: block;
+  font: 12px/1.3 system-ui;
+  color: #a9b3b5;
+  letter-spacing: 0;
+}
+#sheet .slide {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  align-items: center;
+  gap: 10px;
+}
+#sheet output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#sheet input[type='range'] {
+  width: 100%;
+  height: 24px;
+  border: 0;
+  background: none;
+  accent-color: #ff9959;
+}
+#sheet select {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  text-transform: none;
+  font: inherit;
+  background: #171d21;
+  border: 1px solid #ffffff24;
+}
+#sheet :is(button, select, input):focus-visible {
+  outline: 2px solid #ffb27d;
+  outline-offset: 2px;
+}
+#sheet button {
+  font: 600 18px Barlow;
+  letter-spacing: 0;
+  text-transform: none;
+  height: 44px;
+  justify-content: center;
+}
+#sheet button.key {
+  height: 32px;
+  font: 13px Plex;
+}
+#sheet button.primary {
+  background: #ff9959;
+  clip-path: none;
+}
+#sheet button.primary:after {
+  content: none;
+}
+#sheet #keys {
+  margin-top: 14px;
+}
+#sheet footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 0 22px;
+  background: #0a0e11;
+  letter-spacing: 0;
+}
+.tier {
+  padding: 4px 0 14px;
+}
+.tier strong {
+  font: 800 30px/1.1 Barlow;
+}
+#sheet .tier input {
+  height: 34px;
+}
+.tier .ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #b7c0c2;
+}
+#sheet .tier button {
+  margin-top: 12px;
+}
+.rank {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.level {
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 58px;
+  font: 800 34px/1 Barlow;
+  color: #14100b;
+  background: #ffb27d;
+}
+.bar {
+  display: block;
+  height: 4px;
+  margin-top: 7px;
+  background: #ffffff24;
+}
+.bar b {
+  display: block;
+  height: 100%;
+  background: #ffb27d;
+}
+#sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.orders li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 8px 0;
+}
+.orders em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: #b7c0c2;
+}
+.orders .bar {
+  grid-column: 1/-1;
+}
+.orders .done b {
+  background: #a3dcc4;
+}
+.finishes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#sheet .finishes button {
+  display: grid;
+  gap: 2px;
+  height: auto;
+  padding: 6px 6px 8px;
+  font-size: 16px;
+  justify-items: start;
+}
+.finishes i {
+  width: 100%;
+  height: 38px;
+}
+.finishes button[aria-pressed='true'] {
+  border-color: #ffb27d;
+}
+.finishes button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#sheet dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 8px;
+  margin: 0;
+}
+#sheet dt {
+  font-size: 12px;
+  color: #a9b3b5;
+}
+#sheet dd {
+  margin: 0;
+  font: 800 25px/1.1 Barlow;
+}
+#desk #careerCard {
+  position: absolute;
+  right: var(--gap);
+  bottom: 13vh;
+  width: 290px;
+  height: auto;
+  padding: 10px 14px 10px 10px;
+  gap: 14px;
+  background: #0a0e11d9;
+  border: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#careerCard .who {
+  flex: 1;
+}
+#careerCard strong {
+  display: block;
+  font: 600 21px/1.1 Barlow;
+}
+#careerCard small {
+  font: 12px system-ui;
+  color: #c0c9ca;
+}
+#careerCard .level {
+  min-width: 48px;
+  height: 48px;
+  font-size: 28px;
+}
+#promotion {
+  position: fixed;
+  z-index: 30;
+  top: 17vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000, 0 0 16px #000c;
+  animation: promoted 3.4s ease both;
+}
+#promotion small {
+  display: block;
+  font: 600 16px Barlow;
+  color: #ffc18f;
+}
+#promotion strong {
+  font: 800 38px/1.1 Barlow;
+}
+@keyframes promoted {
+  0%, 100% { opacity: 0 }
+  7%, 86% { opacity: 1 }
+}
+@media (max-width: 900px), (max-height: 600px) {
+  #desk #careerCard {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .sheetBody, #sheet header { padding-inline: 16px }
+  #sheet label { grid-template-columns: 1fr 1fr }
+  .finishes, #sheet dl { grid-template-columns: repeat(3, 1fr) }
+}
