@@ -1,3 +1,54 @@
 Red Brick by Rob Tuytel, Poly Haven, CC0.
 https://polyhaven.com/a/red_brick
 district-base.jpg and district-normal.jpg are recompressed 2K diffuse and 1K OpenGL normal maps.
+
+The following are all from Poly Haven, CC0, at https://polyhaven.com/a/<id>.
+
+Wall scans, baked into facade-*.webp, relief-*.webp, shops.webp and the skip in fittings-*.webp by art/facade.py, art/shops.py and art/streetkit.py:
+Corrugated Iron 02 by Jenelle van Heerden, Sergej Majboroda (corrugated_iron_02)
+Granite Tile by Charlotte Baglioni (granite_tile)
+Long White Tiles by Jenelle van Heerden, Sergej Majboroda (long_white_tiles)
+Painted Plaster Wall by Amal Kumar (painted_plaster_wall)
+Plastered Wall 04 by Rob Tuytel (plastered_wall_04)
+Red Brick 03 by Rob Tuytel (red_brick_03)
+Worn Plaster Wall by Dimitrios Savva (worn_plaster_wall)
+
+Street fittings, decimated and packed into fittings.glb and fittings-*.webp by art/streetkit.py:
+Cardboard Box 01 by Rahul Chaudhary (cardboard_box_01)
+Exterior Aircon Unit by Monsta3D (exterior_aircon_unit)
+Korean Fire Extinguisher 01 by UM JOORIN (korean_fire_extinguisher_01)
+Korean Public Payphone 01 by UM JOORIN (korean_public_payphone_01)
+Metal Trash Can by GurJas Studios (metal_trash_can)
+Plastic Crate 01 by PierreB3D (plastic_crate_01)
+Rollershutter Door by MP (rollershutter_door)
+Trashbag by Benny Weimer (trashbag)
+Utility Box 01 by James Ray Cock (utility_box_01)
+Utility Box 02 by James Ray Cock (utility_box_02)
+
+Shop furniture and goods, rendered into shops.webp by art/shops.py:
+Bar Chair Round 01 by Dairon Sanchez (bar_chair_round_01)
+Bleach Bottle by James Ray Cock (bleach_bottle)
+Book Encyclopedia Set 01 by John Malcolm (book_encyclopedia_set_01)
+Cardboard Box 01 by Rahul Chaudhary (cardboard_box_01)
+Drawer Cabinet by Ulan Cabanilla (drawer_cabinet)
+Food Apple 01 by Oliver Harries (food_apple_01)
+Food Lime 01 by Oliver Harries (food_lime_01)
+Pears Asian 01 by Amal Kumar (food_pears_asian_01)
+Hanging Industrial Lamp by Kuutti Siitonen (hanging_industrial_lamp)
+Long Life Food by Mia Pecina Zorko (long_life_food)
+Metal Stool 01 by Ulan Cabanilla (metal_stool_01)
+Metal Tool Chest by Yann Kervran, John Hutcheson (metal_tool_chest)
+Metal Toolbox by Mateusz Sadek (metal_toolbox)
+Modern Wooden Cabinet by Patrik Pangerl (modern_wooden_cabinet)
+Multi Cleaner Bottle by James Ray Cock (multi_cleaner_bottle)
+Painted Wooden Chair 01 by Kuutti Siitonen (painted_wooden_chair_01)
+Portable Welding Cart by Georgii Gorbunov (portable_welding_cart)
+Potted Plant 04 by James Ray Cock (potted_plant_04)
+Round Wooden Table 01 by Ulan Cabanilla (round_wooden_table_01)
+Steel Frame Shelves 03 by Ulan Cabanilla (steel_frame_shelves_03)
+Television 02 by Benny Weimer (television_02)
+Tool Cart by Savva Zakharov (tool_cart)
+Wine Bottles 01 by Rico Cilliers, Jurita Burger (wine_bottles_01)
+Wooden Crate 01 by James Ray Cock (wooden_crate_01)
+Wooden Table 02 by Serhii Khromov (wooden_table_02)
+Worn Metal Rack by Luca B (worn_metal_rack)

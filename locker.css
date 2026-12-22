@@ -213,7 +213,7 @@ body.inLocker > :not(#world, #locker) {
 }
 #kitStats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   padding: 15px 0 0;
   gap: 10px;
   margin: 10px 0 0;
@@ -221,7 +221,7 @@ body.inLocker > :not(#world, #locker) {
 }
 #kitStats dd {
   margin: 0;
-  font: 600 clamp(27px, 4vh, 48px) Barlow;
+  font: 600 clamp(22px, 3.4vh, 40px) Barlow;
 }
 #kitStats small {
   font: 16px Plex;
@@ -247,7 +247,7 @@ body.inLocker > :not(#world, #locker) {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  min-height: 47px;
+  min-height: 40px;
   border-bottom: 1px solid var(--thin);
   letter-spacing: 0.4px;
   cursor: pointer;
@@ -263,9 +263,9 @@ body.inLocker > :not(#world, #locker) {
 }
 #sightGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 #locker #sightGrid button {
   display: grid;
@@ -288,8 +288,8 @@ body.inLocker > :not(#world, #locker) {
 #locker .tip {
   font: 12px/1.55 Plex;
   color: #aabcc7;
-  margin: 10px 0 13px;
-  min-height: 36px;
+  margin: 5px 0 6px;
+  min-height: 18px;
 }
 .kitFoot {
   border-top: 1px solid var(--thin);
@@ -552,5 +552,40 @@ body.inLocker > :not(#world, #locker) {
   }
   #locker .kitHead nav {
     gap: 2px;
+  }
+}
+/* A phone on its side: the gun stays in view while the parts scroll past. */
+@media (max-height: 560px) and (min-width: 600px) {
+  .kitHead {
+    height: 50px;
+  }
+  .kitBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 38%);
+    align-items: start;
+    gap: 3vw;
+    padding: 8px 0;
+  }
+  .bench {
+    position: sticky;
+    top: 6px;
+  }
+  #locker .kitName select {
+    font-size: 30px;
+    height: 38px;
+  }
+  #inspect {
+    height: calc(100vh - 262px);
+    min-height: 110px;
+  }
+  #kitStats {
+    margin: 0;
+    padding-top: 5px;
+  }
+  #kitStats dd {
+    font-size: 17px;
+  }
+  .kitFoot {
+    min-height: 56px;
   }
 }
