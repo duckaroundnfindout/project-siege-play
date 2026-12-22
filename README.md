@@ -5,6 +5,7 @@ A tactical first-person shooter that runs in your browser. There is nothing to i
 **[Play now](https://duckaroundnfindout.github.io/project-siege-play/)**
 
 - **Seoul Frontline.** A 32 vs 32 battle with AI soldiers across a destructible city, with vehicles, call-ins and changing weather.
+- **Last Stand.** Hold one city block with your squad while the waves keep growing. How far can you get?
 - **Squad match.** Close-quarters rounds against bots on three maps.
 - **Sandbox.** Explore, break things and slow down time.
 

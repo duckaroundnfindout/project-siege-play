@@ -1363,6 +1363,7 @@ button.primary:disabled {
 /* Front door and private-room briefing */
 #desk[data-screen=menu] .nav {width:clamp(370px,31vw,540px);gap:6px}
 #desk .nav .rooms{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#desk .nav .rooms[hidden]{display:none}
 #desk .nav button{border-left:2px solid #a9c2d055;border-bottom:1px solid #d2e6ff1a;background:#0a151fc7;height:clamp(42px,6.4vh,78px);padding:0 17px;gap:13px;letter-spacing:.7px;font:600 clamp(18px,2.6vh,29px) Barlow;transition:background .17s}
 #desk .nav button.featured{background:#ff9b5d;color:#160e05;font-weight:800;font-size:clamp(23px,3.4vh,36px);border:0;height:clamp(52px,8vh,92px)}
 #desk .nav button.featured em{font-size:13px}
