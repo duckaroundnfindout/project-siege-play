@@ -1,0 +1,40 @@
+PROJECT SIEGE  /  Audio recording credits
+
+The listed sounds are released under Creative Commons Zero (CC0 1.0).
+https://creativecommons.org/publicdomain/zero/1.0/
+Freesound HQ Ogg previews were trimmed, converted to mono PCM, filtered,
+levelled and faded for this game. The gun layers use shaped envelopes and
+additional low-frequency transients. The in-game weapons are sound designs
+built from these recordings, not recordings of each individual model.
+
+michorvath
+rifle.wav    AR15 rifle shot                https://freesound.org/people/michorvath/sounds/427596/
+short.wav    AR15 pistol shot               https://freesound.org/people/michorvath/sounds/427598/
+nine.wav     9mm pistol shot                https://freesound.org/people/michorvath/sounds/427592/
+gauge.wav    20 gauge shotgun gunshot       https://freesound.org/people/michorvath/sounds/427595/
+distant.wav  AR15 rifle shot from 50 yards  https://freesound.org/people/michorvath/sounds/427597/
+action.wav   Rifle clip empty               https://freesound.org/people/michorvath/sounds/427603/
+release.wav, insert.wav, rack.wav
+             AR15 pistol load and chamber   https://freesound.org/people/michorvath/sounds/427599/
+slide.wav    9mm pistol load and chamber    https://freesound.org/people/michorvath/sounds/427593/
+
+Anthousai
+shell1.wav, shell2.wav
+             bullet shells - single - consolidated.wav
+             https://freesound.org/people/Anthousai/sounds/337233/
+
+fedsmoker
+boot1.wav, boot2.wav, boot3.wav, boot4.wav
+             boot steps on concrete foley   https://freesound.org/people/fedsmoker/sounds/208531/
+
+The room impulse, rain, near misses, ricochets, material layers and interface
+sounds are generated in the browser. No audio is fetched from external hosts.
+
+The five report files are banks of three processed takes each. They combine
+the credited CC0 sources with original pressure transients and filtered
+noise. The takes are alternate mixes of each source recording. The city
+fire, engine, rolling tires and skyline ambience are procedural.
+
+Each boot bank uses three distinct contacts from the credited concrete
+foley. Each contact has eight surface treatments with custom sole, tread,
+panel and water layers. The four banks hold twelve different steps in all.

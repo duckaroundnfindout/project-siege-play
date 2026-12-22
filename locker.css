@@ -1,0 +1,556 @@
+/* The active gameplay renderer draws into the clear centre of the workbench. */
+body.inLocker > :not(#world, #locker) {
+  visibility: hidden !important;
+}
+#locker {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: auto;
+  touch-action: pan-y;
+  color: #edf4f7;
+  --warm: #ffa066;
+  --thin: #bacdda30;
+  --muted: #afc4cf;
+  --pad: clamp(22px, 4vw, 90px);
+  background:
+    radial-gradient(ellipse at 49% 49%, transparent 10%, #070f1655 39%, #060c12ed 82%),
+    linear-gradient(#cadbff08 1px, transparent 1px) 0 0 / 5vw 5vw,
+    linear-gradient(90deg, #cadbff08 1px, transparent 1px) 0 0 / 5vw 5vw;
+}
+#locker::backdrop {
+  background: none;
+}
+.lockerFrame {
+  height: 100%;
+  min-height: 590px;
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-rows: clamp(72px, 11vh, 103px) minmax(0, 1fr) clamp(75px, 12vh, 115px);
+}
+.kitHead,
+.kitHead > div,
+.kitHead nav,
+.kitFoot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.kitHead,
+.kitFoot {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--thin);
+}
+.kitHead strong {
+  font: 800 30px Barlow;
+  letter-spacing: 1px;
+}
+.kitHead span,
+.kitFoot span,
+#locker h4,
+.kitName span,
+#locker label,
+.kitHead small,
+#locker dt,
+#inspect span {
+  color: var(--muted);
+  font: 500 11px Plex;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.kitHead span {
+  padding-left: 16px;
+  border-left: 1px solid var(--thin);
+}
+#locker button {
+  width: auto;
+  background: none;
+  clip-path: none;
+  color: #d4e1e7;
+  border: 1px solid transparent;
+  font: 600 19px Barlow;
+  letter-spacing: 0.7px;
+  padding: 0 15px;
+  height: 44px;
+}
+#locker button:hover,
+#locker button:focus-visible,
+#locker select:focus-visible {
+  background: #d4f1ff14;
+  outline: 1px solid #b6d3df91;
+  outline-offset: -1px;
+  color: white;
+}
+#locker button[aria-pressed='true'] {
+  color: #fff;
+  background: linear-gradient(95deg, #f5904538, #ff873309);
+  border-color: #f5996057;
+  box-shadow: inset 3px 0 var(--warm);
+}
+.kitHead nav {
+  gap: 3px;
+}
+#locker .kitHead nav button {
+  min-width: 112px;
+  gap: 12px;
+  border-bottom: 1px solid var(--thin);
+}
+#locker button[aria-pressed='true'] small,
+.kitName span,
+#locker h4 span {
+  color: var(--warm);
+}
+#locker kbd,
+#editAfterDeath kbd {
+  font: 12px Plex;
+  padding: 4px 7px;
+  border: 1px solid #c9d5dd70;
+  border-radius: 3px;
+}
+.kitBody {
+  display: grid;
+  grid-template-columns: minmax(170px, 17%) minmax(0, 1fr) minmax(258px, 22%);
+  gap: 3vw;
+  min-height: 0;
+  padding: clamp(14px, 4vh, 48px) 0;
+}
+#locker h4 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  border-bottom: 1px solid #cfebfb55;
+  margin: 0;
+  padding: 0 0 15px;
+  color: #e0ebf0;
+}
+.primaryList {
+  display: grid;
+  grid-template-rows: auto repeat(9, minmax(41px, 1fr));
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#locker .primaryList button {
+  width: 100%;
+  height: auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--thin);
+  text-transform: none;
+}
+#locker .primaryList b {
+  font: 600 clamp(19px, 2.75vh, 30px) Barlow;
+  letter-spacing: 0.3px;
+}
+.primaryList span {
+  font: 500 10px Plex;
+  letter-spacing: 0;
+  color: #abc0cc;
+}
+.bench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  position: relative;
+  min-width: 0;
+}
+.kitName {
+  display: grid;
+  gap: 6px;
+  align-self: start;
+  justify-items: start;
+}
+#locker .kitName label {
+  font-size: 0;
+  display: block;
+  position: relative;
+  max-width: 100%;
+}
+#locker .kitName select {
+  color: white;
+  background: none;
+  border: 0;
+  font: 800 clamp(50px, 9vh, 120px) / 1 Barlow;
+  padding: 0 28px 0 0;
+  width: auto;
+  appearance: none;
+  letter-spacing: -1.5px;
+  max-width: 100%;
+}
+#locker .kitName select option {
+  font: 16px Plex;
+  background: #0c171e;
+}
+#locker .kitName label:after {
+  content: '⌄';
+  font: 22px Plex;
+  position: absolute;
+  right: 4px;
+  top: 35%;
+  pointer-events: none;
+}
+#inspect {
+  display: block;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  min-height: 0;
+}
+#inspect:active {
+  cursor: grabbing;
+}
+#inspect span {
+  position: absolute;
+  bottom: 2%;
+  text-align: center;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: #9cb0bb;
+}
+#kitStats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 15px 0 0;
+  gap: 10px;
+  margin: 10px 0 0;
+  border-top: 1px solid var(--thin);
+}
+#kitStats dd {
+  margin: 0;
+  font: 600 clamp(27px, 4vh, 48px) Barlow;
+}
+#kitStats small {
+  font: 16px Plex;
+  color: #9cb0bb;
+  margin-left: 3px;
+}
+#kitStats em {
+  font: 11px Plex;
+  color: #ffa876;
+  display: block;
+  min-height: 15px;
+}
+#kitStats .better {
+  color: #73dbbf;
+}
+.hardware {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+#locker .hardware label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 47px;
+  border-bottom: 1px solid var(--thin);
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+.hardware select {
+  width: 59%;
+  color: white;
+  padding: 8px 4px;
+  font: 600 19px Barlow;
+  border: 0;
+  background: #0a121c;
+  height: auto;
+}
+#sightGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+#locker #sightGrid button {
+  display: grid;
+  justify-items: center;
+  height: auto;
+  padding: 9px 0;
+  gap: 6px;
+  border: 1px solid var(--thin);
+  font: 11px Plex;
+}
+#locker #sightGrid svg {
+  width: 33px;
+  height: 33px;
+  stroke-width: 1.3;
+}
+#sightGrid .hot {
+  fill: #ff794a;
+  stroke: none;
+}
+#locker .tip {
+  font: 12px/1.55 Plex;
+  color: #aabcc7;
+  margin: 10px 0 13px;
+  min-height: 36px;
+}
+.kitFoot {
+  border-top: 1px solid var(--thin);
+  border-bottom: 0;
+}
+.kitFoot span {
+  text-align: center;
+  max-width: 48vw;
+  line-height: 1.5;
+}
+#locker #equip {
+  min-width: min(235px, 27vw);
+  height: clamp(45px, 6.5vh, 67px);
+  justify-content: space-between;
+  background: var(--warm);
+  color: #180f09;
+  font: 800 22px Barlow;
+  padding: 0 21px;
+}
+#locker #equip:hover {
+  background: #ffc18e;
+}
+#locker #equip b {
+  font: 24px Plex;
+}
+#locker #resetKit {
+  border: 1px solid var(--thin);
+  font-size: 16px;
+}
+#editAfterDeath {
+  position: fixed;
+  left: 50%;
+  bottom: 17%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 58px;
+  z-index: 40;
+  max-width: 94vw;
+  letter-spacing: 0.6px;
+  border: 0;
+  border-left: 3px solid #ff9959;
+  background: #0a131df5;
+  box-shadow: 0 8px 26px #01070e66;
+  white-space: nowrap;
+}
+#editAfterDeath span {
+  font: 12px Plex;
+  color: #ffbc8b;
+  padding-left: 16px;
+  border-left: 1px solid #ffffff40;
+}
+#editAfterDeath:hover {
+  background: #243947;
+}
+@media (max-width: 1040px) {
+  .kitHead span {
+    display: none;
+  }
+  .kitBody {
+    gap: 2vw;
+    grid-template-columns: 140px minmax(0, 1fr) 232px;
+  }
+  .primaryList span {
+    font-size: 9px;
+  }
+  #locker .primaryList button {
+    padding: 0 8px;
+  }
+  #locker .kitHead nav button {
+    min-width: 85px;
+    padding: 0 9px;
+  }
+  .kitHead {
+    gap: 6px;
+  }
+  #locker dt {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  #locker {
+    --pad: 2.8vw;
+  }
+}
+@media (max-height: 740px) {
+  #locker .hardware label {
+    min-height: 39px;
+  }
+  #locker .tip {
+    font-size: 11px;
+    min-height: 26px;
+    margin: 6px 0;
+  }
+  #locker #sightGrid button {
+    padding: 5px 0;
+  }
+  #locker #sightGrid svg {
+    height: 26px;
+  }
+  .kitBody {
+    padding: 14px 0;
+  }
+  #locker h4 {
+    padding-bottom: 9px;
+  }
+}
+@media (max-width: 810px), (max-height: 560px) {
+  #locker {
+    --pad: 4vw;
+  }
+  .lockerFrame {
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+  .kitHead {
+    height: 62px;
+    gap: 3px;
+  }
+  .kitHead > div,
+  .kitHead small,
+  #cancelKit kbd {
+    display: none;
+  }
+  #locker .kitHead nav button {
+    min-width: 0;
+    padding: 0 8px;
+  }
+  #locker button {
+    padding: 0 9px;
+    font-size: 16px;
+    height: 39px;
+  }
+  .kitBody {
+    display: block;
+  }
+  .primaryList {
+    display: none;
+  }
+  .bench {
+    display: block;
+  }
+  .kitName {
+    position: relative;
+    padding-top: 4px;
+  }
+  #locker .kitName select {
+    font-size: 38px;
+  }
+  #inspect {
+    height: clamp(175px, 34vh, 310px);
+  }
+  #kitStats {
+    margin: 2px 0 14px;
+    gap: 3px;
+    padding: 7px 0 0;
+  }
+  #kitStats dd {
+    font: 600 23px Barlow;
+  }
+  #locker dt {
+    font-size: 10px;
+  }
+  .kitFoot {
+    position: sticky;
+    bottom: 0;
+    min-height: 67px;
+    background: #0b141bf5;
+    gap: 6px;
+  }
+  #locker #equip {
+    font-size: 16px;
+    padding: 0 10px;
+    min-width: auto;
+    gap: 8px;
+  }
+  #locker #resetKit {
+    display: none;
+  }
+  .kitFoot span {
+    font: 10px/1.35 Plex;
+    text-align: left;
+    letter-spacing: 0.2px;
+  }
+  #editAfterDeath {
+    font-size: 16px;
+    gap: 8px;
+    padding: 0 10px;
+  }
+  #editAfterDeath span {
+    font-size: 10px;
+    white-space: normal;
+  }
+}
+#locker .kitName select {
+  height: auto;
+  display: block;
+  line-height: 1.12;
+}
+#locker .kitName label {
+  align-self: start;
+}
+#locker .kitHead nav span {
+  padding: 0 6px 0 0;
+  border: none;
+}
+#locker .kitHead nav button {
+  border: 1px solid var(--thin);
+}
+#locker .kitHead nav button[aria-pressed='true'] {
+  border-color: #e69d6d9c;
+}
+#locker:focus {
+  outline: 0;
+}
+#inspect span {
+  bottom: 0;
+}
+@media (min-width: 811px) and (max-width: 1170px) {
+  .kitHead span {
+    display: none;
+  }
+}
+@media (max-width: 810px), (max-height: 560px) {
+  .kitHead nav span {
+    display: none;
+  }
+  #locker .kitName select {
+    height: 46px;
+  }
+  #inspect {
+    height: clamp(173px, 30vh, 286px);
+  }
+  .kitFoot {
+    box-shadow: 0 -8px 21px #08111888;
+  }
+}
+#locker .kitHead nav em {
+  font: 10px Plex;
+  display: block;
+  letter-spacing: 0.25px;
+  color: #b5c6ce;
+  margin-top: 1px;
+}
+#locker .kitHead nav button[aria-pressed='true'] em {
+  color: #ffd5b0;
+}
+@media (min-width: 1150px) {
+  #locker .kitHead nav button {
+    height: 53px;
+    min-width: 134px;
+  }
+}
+@media (max-width: 810px), (max-height: 560px) {
+  #locker .kitHead nav em {
+    font-size: 9px;
+  }
+  #locker .kitHead nav button {
+    min-width: 60px;
+    padding: 0 6px;
+  }
+  #locker .kitHead nav {
+    gap: 2px;
+  }
+}

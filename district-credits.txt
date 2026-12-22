@@ -1,0 +1,3 @@
+Red Brick by Rob Tuytel, Poly Haven, CC0.
+https://polyhaven.com/a/red_brick
+district-base.jpg and district-normal.jpg are recompressed 2K diffuse and 1K OpenGL normal maps.
