@@ -1,0 +1,91 @@
+#highlight {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #f3f5f2;
+  font-family: Barlow, sans-serif;
+}
+#highlight[hidden] {
+  display: none;
+}
+#highlight i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11vh;
+  background: #000;
+  transition: translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#highlight i:first-child {
+  top: 0;
+  translate: 0 -100%;
+}
+#highlight i:nth-child(2) {
+  bottom: 0;
+  translate: 0 100%;
+}
+#highlight.on i {
+  translate: 0 0;
+}
+#highlight b {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transition: opacity 0.4s;
+}
+#highlight.on b {
+  opacity: 0;
+}
+#highlight.out b {
+  opacity: 1;
+}
+#highlight div {
+  position: absolute;
+  left: clamp(24px, 6vw, 110px);
+  bottom: calc(11vh + clamp(14px, 3.4vh, 40px));
+  opacity: 0;
+  translate: -18px 0;
+  transition:
+    opacity 0.5s 0.25s,
+    translate 0.7s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-shadow: 0 2px 18px #000b;
+}
+#highlight.on div {
+  opacity: 1;
+  translate: 0 0;
+}
+#highlight small {
+  display: block;
+  font: 600 clamp(14px, 1.3vw, 19px) Barlow;
+  color: #ff8a42;
+}
+#highlight strong {
+  display: block;
+  margin: 2px 0 4px;
+  font: 800 clamp(38px, 5.6vw, 92px) / 0.92 Barlow;
+}
+#highlight span {
+  font: 600 clamp(15px, 1.5vw, 22px) Barlow;
+  color: #d5dbd9;
+}
+#highlight em {
+  position: absolute;
+  right: clamp(24px, 6vw, 110px);
+  bottom: 3.6vh;
+  font: 500 15px Barlow;
+  color: #aeb6b6;
+}
+@media (prefers-reduced-motion: reduce) {
+  #highlight * {
+    transition: none !important;
+  }
+}
+#results #watchBest {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  font: 600 18px Barlow;
+}
