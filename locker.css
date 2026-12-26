@@ -129,7 +129,7 @@ body.inLocker > :not(#world, #locker) {
 }
 .primaryList {
   display: grid;
-  grid-template-rows: auto repeat(9, minmax(41px, 1fr));
+  grid-template-rows: auto repeat(11, minmax(36px, 1fr));
   overflow: auto;
   scrollbar-width: thin;
 }
@@ -156,6 +156,14 @@ body.inLocker > :not(#world, #locker) {
   grid-template-rows: auto minmax(0, 1fr) auto;
   position: relative;
   min-width: 0;
+}
+#calling {
+  max-width: 34em;
+  font: 500 13px Plex;
+  color: #abc0cc;
+}
+#sightGrid[hidden] {
+  display: none;
 }
 .kitName {
   display: grid;
