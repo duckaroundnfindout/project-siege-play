@@ -762,10 +762,10 @@ button.slim {
   background:
     linear-gradient(90deg, #02070dd1 0%, #02070d77 28%, transparent 58%),
     linear-gradient(0deg, #02080bd1, transparent 24%, transparent 85%, #02080b85),
-    url(terminal.png) 63% center / cover;
+    url(title.webp) center / cover;
 }
 #desk.sheet:not(.armory) {
-  background-image: linear-gradient(90deg, #040b10fc 12%, #060e16ed 35%, #03080d4d 71%), url(terminal.png);
+  background-image: linear-gradient(90deg, #040b10fc 12%, #060e16ed 35%, #03080d4d 71%), url(title.webp);
 }
 #desk:not(.sheet) #panel {
   overflow: visible;
@@ -839,11 +839,8 @@ button.primary:disabled {
   height: 3px;
 }
 @media (orientation: portrait) {
-  #desk:not(.armory) {
-    background-position: 68% center;
-  }
   #desk.sheet:not(.armory) {
-    background-image: linear-gradient(0deg, #030a11fa 15%, #030a11ed 67%, #09101844), url(terminal.png);
+    background-image: linear-gradient(0deg, #030a11fa 15%, #030a11ed 67%, #09101844), url(title.webp);
   }
 }
 #teams {
@@ -950,7 +947,7 @@ button.primary:disabled {
 }
 @media (min-width: 1000px) and (min-height: 640px) {
   #desk.sheet:has(#blueprint) {
-    background-image: linear-gradient(90deg, #040b10fc 18%, #060e16eb 48%, #060d12aa), url(terminal.png);
+    background-image: linear-gradient(90deg, #040b10fc 18%, #060e16eb 48%, #060d12aa), url(title.webp);
   }
   #blueprint {
     display: block;
