@@ -57,7 +57,9 @@
   translate: -50%;
   padding: 1px 6px;
   border-radius: 4px;
-  font: 600 calc(max(11px, var(--u) * 12)) / 1.2 Barlow, sans-serif;
+  font:
+    600 calc(max(11px, var(--u) * 12)) / 1.2 Barlow,
+    sans-serif;
   color: #fff;
   background: #05090ccc;
   white-space: nowrap;
@@ -88,7 +90,8 @@
 #siege-controls [data-action^='fire'][data-action].on {
   background: #ff9a55;
 }
-#siege-controls :is([data-action='use'], [data-action='support'], [data-action='ride'], [data-action='insert']) {
+#siege-controls
+  :is([data-action='use'], [data-action='support'], [data-action='ride'], [data-action='insert']) {
   color: #ffe2b8;
   box-shadow:
     inset 0 0 0 2px #f0bf74,
@@ -168,9 +171,276 @@
   opacity: 0.12;
 }
 /* A casualty can look around and open the map. Nothing else would answer. */
-#siege-controls.down
-  [data-action]:not([data-action='pause'], [data-action='map'], [data-action='full']) {
+#siege-controls.down [data-action]:not([data-action='pause'], [data-action='map'], [data-action='full']) {
   display: none;
+}
+
+/* The clear screen. What can be touched is large, what is drawn is a hairline.
+   A dark twin under each light line keeps it readable over snow and sky. */
+#siege-controls.clear .zone {
+  width: 46%;
+  top: 34%;
+}
+#siege-controls.clear [data-action] {
+  border-radius: calc(var(--u) * 26);
+  background: none;
+  box-shadow: none;
+}
+#siege-controls.clear [data-action] svg {
+  width: calc(var(--u) * 25);
+  height: calc(var(--u) * 25);
+  filter: drop-shadow(0 0 1px #000c) drop-shadow(0 1px 2px #0009);
+}
+#siege-controls.clear [data-action]:not([data-action='move']).on {
+  scale: 1;
+  color: #ffb27d;
+  background: none;
+  box-shadow: none;
+}
+/* The stick is only there while a thumb is. */
+#siege-controls.clear [data-action='move'] {
+  opacity: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #ffffff40;
+  transition: opacity 0.18s;
+}
+#siege-controls.clear [data-action='move']:is(.on, .locked) {
+  opacity: var(--alpha, 0.85);
+}
+#siege-controls.clear [data-action='move'] > i {
+  width: 30%;
+  background: #ffffff70;
+  box-shadow: 0 0 0 1px #0005;
+}
+#siege-controls.clear :is(.running, .locked) > i {
+  background: #ff9a55b0;
+}
+#siege-controls.clear .runLock {
+  width: calc(var(--u) * 30);
+  background: none;
+}
+#siege-controls.clear :is(.lockable, .locked) > .runLock {
+  color: #ffb27d;
+}
+/* A quarter ring holds the place for the trigger thumb. */
+#siege-controls.clear [data-action='fire'] {
+  border-radius: 50%;
+}
+#siege-controls.clear [data-action='fire'] svg {
+  display: none;
+}
+#siege-controls.clear [data-action='fire']::before {
+  content: '';
+  position: absolute;
+  inset: 17%;
+  border: 2px solid transparent;
+  border-right-color: #ffffffb0;
+  border-radius: 50%;
+  rotate: 45deg;
+  filter: drop-shadow(0 0 1px #000c);
+}
+#siege-controls.clear [data-action='fire'].on::before {
+  inset: 4%;
+  border-color: #ff9a55 #ff9a55 transparent transparent;
+}
+/* One line at the edge: tap, flick up, flick down. */
+#siege-controls.clear [data-action='rail'] {
+  border-radius: 0;
+}
+#siege-controls.clear [data-action='rail'] b {
+  position: absolute;
+  right: calc(var(--u) * 9);
+  top: 34%;
+  bottom: 34%;
+  width: 2px;
+  background: #ffffffb0;
+  box-shadow: 0 0 2px #000c;
+}
+#siege-controls.clear [data-action='rail'] svg {
+  position: absolute;
+  right: calc(var(--u) * -2);
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  opacity: 0.7;
+}
+#siege-controls.clear [data-action='rail'] svg:first-of-type {
+  top: 21%;
+}
+#siege-controls.clear [data-action='rail'] svg:last-of-type {
+  bottom: 21%;
+}
+#siege-controls.clear.sighted [data-action='rail'] b {
+  width: 4px;
+  background: #ff9a55;
+}
+#siege-controls.clear[data-mode='car'] [data-action='rail'] svg,
+#siege-controls.clear[data-mode='tank'] [data-action='rail'] svg,
+#siege-controls.clear[data-mode='seat'] [data-action='rail'] svg,
+#siege-controls.clear[data-mode='gunner'] [data-action='rail'] svg {
+  display: none;
+}
+/* The numbers on the picture are these buttons. */
+#siege-controls.clear [data-action='card'].on,
+#siege-controls.clear [data-action='grenade'].on {
+  box-shadow: inset 0 -2px #ff9a55;
+}
+#siege-controls.clear [data-action='grenade'] :is(svg, em),
+#siege-controls.clear [data-action='map'] :is(svg, em) {
+  display: none;
+}
+/* An offer: only while there is something here to do. */
+#siege-controls.clear :is([data-action='act'], [data-action='leave']) {
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: calc(var(--u) * 7);
+  color: #ffe2b8;
+}
+#siege-controls.clear [data-action='act'] {
+  background: linear-gradient(90deg, transparent, #05090c8c 22% 78%, transparent);
+  border-radius: 0;
+}
+#siege-controls.clear :is([data-action='act'], [data-action='leave']) em {
+  position: static;
+  translate: none;
+  padding: 0;
+  background: none;
+  max-width: calc(var(--u) * 118);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 3px #000c;
+  font-size: calc(max(12px, var(--u) * 15));
+}
+#siege-controls.clear :is([data-action='pause'], [data-action^='peek']) {
+  opacity: calc(var(--alpha, 0.85) * 0.7);
+}
+/* Leaning is for a player who is aiming. */
+#siege-controls.clear:not(.sighted) [data-action^='peek'] {
+  display: none;
+}
+.arranging #siege-controls.clear [data-action^='peek'] {
+  display: grid;
+}
+/* Everything carried, for as long as it takes to choose. */
+#siege-controls.clear.fanned :is([data-action='act'], [data-action='fire'], [data-action='rail']) {
+  opacity: 0;
+}
+#siege-controls.clear.fanned
+  [data-action]:not(
+    [data-action='card'],
+    [data-action='map'],
+    [data-action='pause'],
+    [data-action='fire'],
+    [data-action='rail'],
+    [data-action='act'],
+    [data-action='move'],
+    [data-action='grenade'],
+    [data-action^='peek']
+  ) {
+  border-radius: 50%;
+  opacity: 1;
+  pointer-events: none;
+  background: #05090cc4;
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+  animation: unfold 0.12s ease-out;
+}
+#siege-controls.clear.fanned .picked[data-action] {
+  color: #1a0f06;
+  background: #ff9a55 !important;
+  scale: 1.14;
+}
+#siege-controls.clear.fanned .picked svg {
+  filter: none;
+}
+@keyframes unfold {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+#siege-controls .lesson {
+  position: absolute;
+  margin: 0;
+  padding: 4px 12px;
+  color: #fff;
+  background: #05090cb0;
+  font:
+    600 calc(max(14px, var(--u) * 17)) / 1.25 Barlow,
+    sans-serif;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+#siege-controls .lesson[hidden] {
+  display: none;
+}
+#siege-controls .lesson b {
+  color: #ffb27d;
+}
+#siege-controls .lesson[data-at='stick'] {
+  left: calc(var(--u) * 46);
+  bottom: calc(var(--u) * 92);
+}
+#siege-controls .lesson[data-at='open'] {
+  right: calc(var(--u) * 130);
+  bottom: calc(var(--u) * 232);
+}
+#siege-controls .lesson[data-at='rail'] {
+  right: calc(var(--u) * 52);
+  bottom: calc(var(--u) * 232);
+}
+#siege-controls .lesson[data-at='card'] {
+  right: calc(var(--u) * 200);
+  bottom: calc(var(--u) * 104);
+}
+/* The readable twin of the mirrored layout. */
+#siege-controls .lesson.mirror[data-at='stick'] {
+  left: auto;
+  right: calc(var(--u) * 46);
+}
+#siege-controls .lesson.mirror[data-at='open'] {
+  right: auto;
+  left: calc(var(--u) * 130);
+}
+#siege-controls .lesson.mirror[data-at='rail'] {
+  right: auto;
+  left: calc(var(--u) * 52);
+}
+#siege-controls .lesson.mirror[data-at='card'] {
+  right: auto;
+  left: calc(var(--u) * 200);
+}
+.touchMirror #siege-controls.clear [data-action='rail'] b {
+  right: auto;
+  left: calc(var(--u) * 9);
+}
+.touchMirror #siege-controls.clear [data-action='rail'] svg {
+  right: auto;
+  left: calc(var(--u) * -2);
+}
+.touchMirror #siege-controls.clear [data-action='fire']::before {
+  rotate: 135deg;
+}
+.touchMirror #siege-controls.clear [data-action='fire'].on::before {
+  rotate: 90deg;
+}
+#sideTest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+}
+#sideTest[hidden] {
+  display: none;
+}
+#sideTest i {
+  flex: 0 0 120px;
+  height: 6px;
+  background: #ffffff24;
+}
+#sideTest b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #ff9959;
 }
 
 /* Arranging */
@@ -181,7 +451,8 @@
 }
 .arranging #siege-controls {
   z-index: 60;
-  background: repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 32px),
+  background:
+    repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 32px),
     repeating-linear-gradient(90deg, #ffffff0d 0 1px, transparent 1px 32px), #05090c73;
 }
 .arranging #siege-controls [data-action='move'] {
@@ -205,7 +476,9 @@
   padding: 8px 12px 12px;
   background: #0a0e11f2;
   color: #eef1ec;
-  font: 14px/1.3 system-ui, sans-serif;
+  font:
+    14px/1.3 system-ui,
+    sans-serif;
 }
 /* Out of the way while a button travels under it. */
 #touchEdit.aside {
@@ -320,7 +593,9 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
   border: 1px solid #ffffff24;
   color: #eef1ec;
   background: #0a0e11;
-  font: 16px/1.45 system-ui, sans-serif;
+  font:
+    16px/1.45 system-ui,
+    sans-serif;
 }
 #homeHint::backdrop {
   background: #000a;
@@ -383,6 +658,18 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
 }
 .touchPlay #hud :is(#mission, #orders) {
   left: max(3vw, env(safe-area-inset-left));
+}
+
+/* On the clear screen the numbers are buttons, beside the trigger thumb. */
+.touchClear.touchPlay #hud #mag {
+  left: auto;
+  right: calc(env(safe-area-inset-right) + 222px);
+  text-align: right;
+}
+.touchClear.touchPlay #hud #munition {
+  display: block;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: calc(env(safe-area-inset-right) + 318px);
 }
 
 /* Menus under a thumb */
@@ -468,8 +755,15 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
   #sheet footer {
     padding: 8px 0 10px;
   }
-  /* The start button belongs above the fold. */
+  /* The start button belongs above the fold, whatever else is chosen. */
+  #front #staging #startWar {
+    position: sticky;
+    bottom: 10px;
+    z-index: 2;
+    height: 54px;
+  }
   #front #staging p,
+  #front #staging .opHeading small,
   #front #staging .opFoot {
     display: none;
   }
