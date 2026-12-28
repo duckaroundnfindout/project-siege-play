@@ -842,3 +842,287 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
     height: 44px;
   }
 }
+
+/* Aiming and firing are separate thumb targets. Keep the centre of the
+   display open, including during the active orange sight indication. */
+#siege-controls.direct {
+  --u: min(var(--preferred), var(--usable-w) / 628, var(--usable-h) / 354);
+}
+#siege-controls.direct [data-action='move']:not(.on, .locked) {
+  opacity: calc(var(--alpha, 0.85) * 0.55);
+  background: #09131e36;
+  box-shadow: inset 0 0 0 1.5px #ffffff80;
+}
+#siege-controls.direct [data-action='move']:not(.on, .locked) > i {
+  background: #fff6;
+}
+#siege-controls.direct [data-action='fire']::before {
+  display: none;
+}
+#siege-controls.direct:not(.fanned)
+  :is(
+    [data-action^='fire'],
+    [data-action='jump'],
+    [data-action='duck'],
+    [data-action='climb'],
+    [data-action='descend'],
+    [data-action='boost'],
+    [data-action='brake'],
+    [data-action='leave'],
+    [data-action='drone']
+  ),
+#siege-controls [data-action='aim'] {
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b141e61 40%, #0a1019a8);
+  box-shadow:
+    inset 0 0 0 1.5px #ffffff91,
+    0 1px 5px #0006;
+}
+#siege-controls.direct:not(.fanned) [data-action^='fire'] svg {
+  display: block;
+  width: 44%;
+  height: 44%;
+  rotate: 25deg;
+}
+#siege-controls.direct:not(.fanned) [data-action^='fire'] {
+  outline: 2px solid #ffb27dbc;
+  outline-offset: calc(-6 * var(--u));
+}
+#siege-controls [data-action='aim'][data-action] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 1);
+  border-radius: 50%;
+  background: #0c141faf;
+  box-shadow:
+    inset 0 0 0 2px #ffffffbe,
+    0 1px 5px #0006;
+}
+#siege-controls [data-action='aim'][data-action] svg {
+  width: 44%;
+  height: 44%;
+}
+#siege-controls .adsLabel {
+  font:
+    800 clamp(10px, calc(var(--u) * 14), 19px) / 1 Barlow,
+    sans-serif;
+  letter-spacing: 0.07em;
+}
+#siege-controls [data-action='aim'][data-action].on,
+#siege-controls.direct:not(.fanned) [data-action^='fire'].on {
+  color: #ffbf8f;
+  background: #23160de0;
+  box-shadow:
+    inset 0 0 0 3px #ff9b55,
+    inset 0 0 14px #f978262e,
+    0 0 6px #0009;
+}
+#siege-controls.direct [data-action='act'] em {
+  max-width: calc(var(--u) * 91);
+}
+#siege-controls.direct .lesson:is([data-at='open'], [data-at='card']) {
+  left: 50%;
+  right: auto;
+  translate: -50%;
+  bottom: calc(var(--u) * 86);
+}
+#siege-controls.direct .lesson[data-at='stick'] {
+  bottom: calc(var(--u) * 165);
+}
+.arranging #siege-controls.direct .picked[data-action] {
+  outline: 3px solid #ff9959;
+  outline-offset: 1px;
+}
+
+/* Touch setup is the first section on phones. */
+#sheet .grips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+#sheet .grips button,
+#sheet #touchHoldAim button,
+#sheet .gripTools button {
+  margin: 0;
+  height: 42px;
+  padding: 0 4px;
+  border: 1px solid #ffffff2b;
+  background: #172129;
+  color: #e6eef0;
+  font:
+    600 16px/1 Barlow,
+    sans-serif;
+  min-width: 0;
+}
+#sheet .grips button {
+  height: 74px;
+  display: grid;
+  gap: 7px;
+  align-content: center;
+  justify-items: center;
+  font-size: 15px;
+}
+#sheet .grips svg {
+  width: min(68px, 100%);
+  display: block;
+}
+#sheet .grips.mirror svg {
+  transform: scaleX(-1);
+}
+#sheet #gripHelp {
+  color: #c2ced6;
+  font-size: 13px;
+  line-height: 1.32;
+}
+#sheet #touchHoldAim,
+#sheet .gripTools {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#sheet #touchHoldAim strong {
+  font:
+    800 17px Barlow,
+    sans-serif;
+  padding-right: 12px;
+}
+#sheet .gripTools {
+  grid-template-columns: 1fr 1.45fr;
+}
+#sheet .grips button[aria-pressed='true'],
+#sheet #touchHoldAim button[aria-pressed='true'] {
+  color: #ffb27d;
+  background: #35261e;
+  border-color: #ff9959;
+  box-shadow: inset 0 -2px #ff9959;
+}
+#sheet [data-group='Touch'] [hidden],
+#siege-controls [data-action][hidden] {
+  display: none !important;
+}
+@media (max-width: 480px) {
+  #sheet .grips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #sheet .grips button {
+    height: 60px;
+    gap: 4px;
+  }
+  #sheet .grips svg {
+    width: 57px;
+  }
+  #sheet [data-group='Touch'] h3 {
+    display: none;
+  }
+  #sheet #gripHelp {
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  #sheet .gripTools button,
+  #sheet #touchHoldAim button {
+    height: 39px;
+  }
+}
+#sheet #touchHoldAim.classic {
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+}
+#sheet .gripTools #arrange {
+  margin-top: 0;
+}
+
+/* The entry point stays clear of the map tiles and the device cutout. */
+#addSiege,
+#sheet #installSiege {
+  display: none;
+  width: auto;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 0 12px;
+  gap: 7px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  font:
+    600 17px/1 Barlow,
+    sans-serif;
+  color: #ffb27d;
+  background: #0a0e11e8;
+  border: 1px solid #ffae715c;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-transform: none;
+}
+#sheet #installSiege:not([hidden]) {
+  display: flex;
+}
+#sheet #installSiege svg,
+#addSiege svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#addSiege::after,
+#sheet #installSiege::after {
+  display: none;
+}
+@media (pointer: coarse) {
+  body:has(#desk[data-screen='menu']:not([hidden])) #goFull.homeGuide {
+    display: none;
+  }
+  body:has(#desk[data-screen='menu']:not([hidden])):not(.arranging, .inLocker) #addSiege:not([hidden]) {
+    display: flex;
+    position: fixed;
+    z-index: 25;
+    right: calc(max(4vw, env(safe-area-inset-right)) + 140px);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    height: 48px;
+  }
+}
+@media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
+  body:has(#desk[data-screen='menu']:not([hidden])):not(.arranging, .inLocker) #addSiege:not([hidden]) {
+    top: max(6px, env(safe-area-inset-top));
+    bottom: auto;
+    height: 38px;
+  }
+}
+@media (pointer: coarse) {
+  body:has(#desk[data-screen='menu']:not([hidden])):has(#goFull.homeGuide):not(.arranging, .inLocker)
+    #addSiege:not([hidden]) {
+    right: max(4vw, env(safe-area-inset-right));
+  }
+}
+#touchEdit.docked {
+  top: auto;
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+#touchEdit #dockEdit {
+  flex: 0 0 44px;
+  font-size: 22px;
+}
+@media (max-width: 460px) and (orientation: landscape) {
+  body #addSiege {
+    display: none !important;
+  }
+}
+
+/* The open sheet owns the install action. Hide duplicate controls behind it. */
+body:has(#sheet[open]) :is(#addSiege, #goFull) {
+  visibility: hidden;
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  #sheet[open][aria-label='Settings'] header {
+    padding-block: 3px 2px;
+  }
+  #sheet #gripHelp {
+    margin-block: 3px;
+  }
+}

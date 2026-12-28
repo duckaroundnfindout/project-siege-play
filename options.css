@@ -445,3 +445,32 @@ body:has(#sheet[open]) :is(#desk.sheet, #command) {
     padding-block: 5px;
   }
 }
+
+#sheet .connection {
+  margin: 12px 0;
+  padding: 0 12px;
+  background: #10191e;
+  border: 1px solid #ffffff24;
+}
+#sheet .connection summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #ffb27d;
+}
+#sheet .connection label {
+  display: block;
+  margin-bottom: 6px;
+}
+#sheet .connection p {
+  font-size: 14px;
+}
+#sheet #relayURL {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  font: 16px Plex;
+  padding: 0 8px;
+  border: 1px solid #ffffff40;
+  color: #eef1ec;
+  background: #171d21;
+}

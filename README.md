@@ -1,6 +1,6 @@
 # Project Siege
 
-A tactical first-person shooter that runs in your browser. There is nothing to install.
+A tactical first-person shooter that runs in your browser. Play in a tab or add the game to your home screen.
 
 **[Play now](https://duckaroundnfindout.github.io/project-siege-play/)**
 
@@ -15,6 +15,10 @@ A tactical first-person shooter that runs in your browser. There is nothing to i
 
 Use a mouse and keyboard, a controller or touch controls. Turn phones sideways to play. The game needs WebGL 2 and hardware acceleration. If it runs slowly, lower the graphics quality in the menu.
 
+**Mobile controls** are in **Settings → Touch**. Choose Two thumbs, Three fingers, Four fingers, All buttons or Classic. Tap or hold ADS, drag to track, mirror the controls or arrange each layout separately. Classic keeps the original edge gestures and tap-to-fire.
+
+**Install Siege** opens your browser’s installer or shows device-specific instructions. On iPhone or iPad, choose Share in Safari, then Add to Home Screen. Turn on Open as Web App if offered. Keep a connection for launch.
+
 **Crouch and move.** Hold Ctrl with W to move forward or Q to lean left. On supported desktop browsers, let Siege enter fullscreen and allow keyboard capture if prompted. Escape stays available. To restore capture after leaving fullscreen, use **Settings → Graphics → Enter full screen** and resume. **Settings → Controls → Browser shortcuts** turns automatic capture on or off. Your browser or operating system may reserve some shortcuts.
 
-This repository holds only the compiled game. Solo play runs entirely on your own computer. Online play connects you directly to your friends, so you can see each other's network address. A free outside service, PeerJS, introduces the players, and a Google server helps each browser find its public address. There is no relay, so some networks cannot connect. Recording and texture credits are in [`audio/LICENSE.txt`](audio/LICENSE.txt) and [`district-credits.txt`](district-credits.txt).
+This repository holds only the compiled game. Solo play runs entirely on your own computer. Online play connects you directly to your friends, so you can see each other's network address. PeerJS introduces players. Google and Cloudflare help the browsers find direct routes. Share codes only with trusted friends. Some networks and VPNs block direct play. Under Connection options you can supply a trusted HTTPS endpoint for temporary TURN credentials. The game includes no relay. Never enter a secret or API key. Recording and texture credits are in [`audio/LICENSE.txt`](audio/LICENSE.txt) and [`district-credits.txt`](district-credits.txt).
