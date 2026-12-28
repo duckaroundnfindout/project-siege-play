@@ -198,6 +198,11 @@ button svg {
   stroke-linejoin: round;
   stroke-width: 1.65;
 }
+/* Some browsers paint the open list white and keep the page's white text. */
+option {
+  color: #eef3f5;
+  background: #101c25;
+}
 button:focus-visible,
 button:hover,
 select:hover {

@@ -1,4 +1,5 @@
-/* The active gameplay renderer draws into the clear centre of the workbench. */
+/* The workshop. The game canvas shows through and draws the gun and the bench;
+   everything here floats over it. */
 body.inLocker > :not(#world, #locker) {
   visibility: hidden !important;
 }
@@ -10,323 +11,655 @@ body.inLocker > :not(#world, #locker) {
   margin: 0;
   border: 0;
   padding: 0;
-  overflow: auto;
-  touch-action: pan-y;
-  color: #edf4f7;
-  --warm: #ffa066;
-  --thin: #bacdda30;
-  --muted: #afc4cf;
-  --pad: clamp(22px, 4vw, 90px);
-  background:
-    radial-gradient(ellipse at 49% 49%, transparent 10%, #070f1655 39%, #060c12ed 82%),
-    linear-gradient(#cadbff08 1px, transparent 1px) 0 0 / 5vw 5vw,
-    linear-gradient(90deg, #cadbff08 1px, transparent 1px) 0 0 / 5vw 5vw;
+  overflow: hidden;
+  background: none;
+  color: #eef3f5;
+  --warm: #ff9a57;
+  --good: #6fe0bd;
+  --bad: #ff7d6b;
+  --muted: #a9bbc5;
+  --edge: #c4d8e224;
+  --panel: #0c1419d9;
+  --pad: clamp(16px, 2.6vw, 52px);
 }
 #locker::backdrop {
   background: none;
 }
-.lockerFrame {
-  height: 100%;
-  min-height: 590px;
-  padding: 0 var(--pad);
-  display: grid;
-  grid-template-rows: clamp(72px, 11vh, 103px) minmax(0, 1fr) clamp(75px, 12vh, 115px);
-}
-.kitHead,
-.kitHead > div,
-.kitHead nav,
-.kitFoot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.kitHead,
-.kitFoot {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--thin);
-}
-.kitHead strong {
-  font: 800 30px Barlow;
-  letter-spacing: 1px;
-}
-.kitHead span,
-.kitFoot span,
-#locker h4,
-.kitName span,
-#locker label,
-.kitHead small,
-#locker dt,
-#inspect span {
-  color: var(--muted);
-  font: 500 11px Plex;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.kitHead span {
-  padding-left: 16px;
-  border-left: 1px solid var(--thin);
-}
 #locker button {
   width: auto;
-  background: none;
-  clip-path: none;
-  color: #d4e1e7;
-  border: 1px solid transparent;
-  font: 600 19px Barlow;
-  letter-spacing: 0.7px;
-  padding: 0 15px;
-  height: 44px;
-}
-#locker button:hover,
-#locker button:focus-visible,
-#locker select:focus-visible {
-  background: #d4f1ff14;
-  outline: 1px solid #b6d3df91;
-  outline-offset: -1px;
-  color: white;
-}
-#locker button[aria-pressed='true'] {
-  color: #fff;
-  background: linear-gradient(95deg, #f5904538, #ff873309);
-  border-color: #f5996057;
-  box-shadow: inset 3px 0 var(--warm);
-}
-.kitHead nav {
-  gap: 3px;
-}
-#locker .kitHead nav button {
-  min-width: 112px;
-  gap: 12px;
-  border-bottom: 1px solid var(--thin);
-}
-#locker button[aria-pressed='true'] small,
-.kitName span,
-#locker h4 span {
-  color: var(--warm);
-}
-#locker kbd,
-#editAfterDeath kbd {
-  font: 12px Plex;
-  padding: 4px 7px;
-  border: 1px solid #c9d5dd70;
-  border-radius: 3px;
-}
-.kitBody {
-  display: grid;
-  grid-template-columns: minmax(170px, 17%) minmax(0, 1fr) minmax(258px, 22%);
-  gap: 3vw;
-  min-height: 0;
-  padding: clamp(14px, 4vh, 48px) 0;
-}
-#locker h4 {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  border-bottom: 1px solid #cfebfb55;
-  margin: 0;
-  padding: 0 0 15px;
-  color: #e0ebf0;
-}
-.primaryList {
-  display: grid;
-  grid-template-rows: auto repeat(11, minmax(36px, 1fr));
-  overflow: auto;
-  scrollbar-width: thin;
-}
-#locker .primaryList button {
-  width: 100%;
-  height: auto;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  border-bottom: 1px solid var(--thin);
   text-transform: none;
-}
-#locker .primaryList b {
-  font: 600 clamp(19px, 2.75vh, 30px) Barlow;
   letter-spacing: 0.3px;
-}
-.primaryList span {
-  font: 500 10px Plex;
-  letter-spacing: 0;
-  color: #abc0cc;
-}
-.bench {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  position: relative;
-  min-width: 0;
-}
-#calling {
-  max-width: 34em;
-  font: 500 13px Plex;
-  color: #abc0cc;
-}
-#sightGrid[hidden] {
-  display: none;
-}
-.kitName {
-  display: grid;
-  gap: 6px;
-  align-self: start;
-  justify-items: start;
-}
-#locker .kitName label {
-  font-size: 0;
-  display: block;
-  position: relative;
-  max-width: 100%;
-}
-#locker .kitName select {
-  color: white;
   background: none;
   border: 0;
-  font: 800 clamp(50px, 9vh, 120px) / 1 Barlow;
-  padding: 0 28px 0 0;
-  width: auto;
-  appearance: none;
-  letter-spacing: -1.5px;
-  max-width: 100%;
+  color: inherit;
 }
-#locker .kitName select option {
-  font: 16px Plex;
-  background: #0c171e;
+#locker button:active {
+  transform: none;
 }
-#locker .kitName label:after {
-  content: '⌄';
-  font: 22px Plex;
-  position: absolute;
-  right: 4px;
-  top: 35%;
+#locker :focus-visible {
+  outline: 2px solid #ffd0ab;
+  outline-offset: 2px;
+}
+#locker kbd {
+  font: 11px Plex;
+  color: var(--muted);
+  border: 1px solid #c9d5dd55;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+#locker svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#locker .hot {
+  fill: var(--warm);
+  stroke: none;
+}
+.bay {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template:
+    'head head head' auto 'ident stage stats' minmax(0, 1fr)
+    'dock dock dock' auto 'foot foot foot' auto / minmax(190px, 20vw)
+    minmax(0, 1fr) minmax(200px, 19vw);
+  padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
   pointer-events: none;
 }
-#inspect {
-  display: block;
-  position: relative;
+.bay button,
+.bay .tray,
+.bay #kitStats {
+  pointer-events: auto;
+}
+.bay > #inspect {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
   cursor: grab;
   touch-action: none;
-  min-height: 0;
+}
+#locker #inspect:focus-visible {
+  outline-offset: -3px;
 }
 #inspect:active {
   cursor: grabbing;
 }
-#inspect span {
+
+/* Close up, the gun runs under the dock and the bars. Keep both legible. */
+.bay:before {
+  content: '';
   position: absolute;
-  bottom: 2%;
-  text-align: center;
-  left: 0;
-  right: 0;
-  font-size: 10px;
-  color: #9cb0bb;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #080d11b8 0, transparent 13%),
+    linear-gradient(0deg, #080d11f2 0, #080d11d9 22%, transparent 44%),
+    linear-gradient(270deg, #080d11b3 0, #080d1166 16%, transparent 27%),
+    linear-gradient(90deg, #080d1199 0, transparent 24%);
 }
-#kitStats {
+.bay > * {
+  position: relative;
+}
+
+/* Head */
+.kitHead {
+  grid-area: head;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  padding: 15px 0 0;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(10px, 2vh, 22px) 0 0;
+}
+.kitTitle strong {
+  display: block;
+  font: 800 clamp(22px, 3.2vh, 32px) / 1 Barlow;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.kitTitle span {
+  font: 12px Plex;
+  color: var(--muted);
+}
+.kitHead nav {
+  display: flex;
+  gap: 6px;
+}
+#locker .kitHead nav button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 8px;
+  height: 58px;
+  padding: 0 14px 0 12px;
+  background: var(--panel);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  opacity: 0.72;
+}
+#locker .kitHead nav button:hover {
+  opacity: 1;
+}
+#locker .kitHead nav button[aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: inset 0 0 0 2px var(--warm);
+}
+.kitHead nav small {
+  font: 600 18px Barlow;
+  color: var(--muted);
+}
+.kitHead nav [aria-pressed='true'] small {
+  color: var(--warm);
+}
+#locker .gunShot {
+  filter: brightness(1.7);
+}
+.kitHead nav .shot {
+  width: 104px;
+  aspect-ratio: 3;
+}
+.kitHead nav b {
+  grid-column: 2;
+  font: 600 13px/1 Barlow;
+  margin-top: -5px;
+}
+#locker #cancelKit {
+  justify-self: end;
+  height: 44px;
   gap: 10px;
-  margin: 10px 0 0;
-  border-top: 1px solid var(--thin);
+  padding: 0 4px;
+  font: 600 18px Barlow;
+  color: var(--muted);
+}
+#locker #cancelKit:hover {
+  color: white;
+}
+
+/* Pictures cut from one sheet each. The models are dark, so lift them. */
+#locker .shot {
+  display: block;
+  background-repeat: no-repeat;
+  filter: brightness(1.32);
+}
+#locker .swatch {
+  filter: none;
+}
+
+/* What is on the bench */
+.ident {
+  grid-area: ident;
+  align-self: start;
+  padding-top: clamp(10px, 3.4vh, 40px);
+}
+.ident small {
+  font: 13px Plex;
+  color: var(--warm);
+}
+.ident h2 {
+  font: 800 clamp(44px, 9.6vh, 104px) / 0.92 Barlow;
+  margin: 2px 0 10px;
+  letter-spacing: -1px;
+  color: white;
+}
+.ident p {
+  font: 600 clamp(16px, 2.1vh, 20px) / 1.3 Barlow;
+  color: #c3d1d9;
+  margin: 0;
+  max-width: 25ch;
+}
+.stage {
+  grid-area: stage;
+  margin: 0 -3vw;
+  position: relative;
+  min-height: 0;
+}
+.stage span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 12px Plex;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#fetching {
+  top: 48%;
+}
+.gesture {
+  bottom: -2px;
+  opacity: 0;
+}
+.bay[data-tab='throwable'] .gesture,
+.bay[data-tab='gadget'] .gesture,
+.bay[data-tab='finish'] .gesture {
+  opacity: 0.85;
+}
+.bay.handled .gesture {
+  opacity: 0 !important;
+  transition: opacity 0.5s;
+}
+
+/* Bars */
+#kitStats {
+  grid-area: stats;
+  align-self: start;
+  margin: clamp(10px, 3.4vh, 40px) 0 0;
+  display: grid;
+  gap: clamp(7px, 1.35vh, 14px);
+}
+#kitStats > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+#kitStats dt {
+  font: 600 16px Barlow;
+  color: #c9d6dd;
 }
 #kitStats dd {
   margin: 0;
-  font: 600 clamp(22px, 3.4vh, 40px) Barlow;
+  font: 600 19px/1 Barlow;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 #kitStats small {
-  font: 16px Plex;
-  color: #9cb0bb;
+  font: 11px Plex;
+  color: var(--muted);
   margin-left: 3px;
 }
 #kitStats em {
+  font: 12px Plex;
+  margin-right: 8px;
+}
+#kitStats i {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: #c8dbe524;
+  overflow: hidden;
+}
+#kitStats i > * {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #dce7ec;
+  transition:
+    width 0.22s ease-out,
+    left 0.22s ease-out;
+}
+#kitStats .better em {
+  color: var(--good);
+}
+#kitStats .better u {
+  background: var(--good);
+}
+#kitStats .worse em {
+  color: var(--bad);
+}
+#kitStats .worse u {
+  background: var(--bad);
+}
+
+/* Labels on the gun */
+.bay > .leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leads path {
+  stroke: #dbe8ee66;
+  stroke-width: 1;
+}
+.leads path.hot {
+  stroke: var(--warm);
+}
+.bay > .pins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.pins.waiting {
+  opacity: 0;
+}
+#locker .pins button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.pins i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  left: -17px;
+  top: -17px;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.pins i:after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: #f4f8fa;
+  box-shadow:
+    0 0 0 4px #0b13195c,
+    0 0 0 5px #f4f8fa8c;
+  transition: transform 0.16s;
+}
+.pins .bare i:after {
+  background: #0e171d;
+  box-shadow:
+    0 0 0 1.5px #f4f8fa,
+    0 0 0 4px #0b13195c;
+}
+.pins button:hover i:after {
+  background: var(--warm);
+  transform: scale(1.35);
+}
+.pins span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 1px;
+  padding: 6px 13px 7px;
+  text-align: left;
+  white-space: nowrap;
+  pointer-events: auto;
+  background: var(--panel);
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition:
+    box-shadow 0.14s,
+    background 0.14s;
+}
+.pins button:hover span {
+  background: #1b2830;
+  box-shadow: inset 0 0 0 2px var(--warm);
+}
+.pins small {
   font: 11px Plex;
-  color: #ffa876;
-  display: block;
-  min-height: 15px;
+  color: var(--muted);
 }
-#kitStats .better {
-  color: #73dbbf;
+.pins b {
+  font: 600 18px/1.05 Barlow;
+  color: white;
 }
-.hardware {
-  overflow: auto;
-  scrollbar-width: thin;
-  padding-right: 2px;
+.pins .bare b {
+  color: #b8c8d1;
 }
-#locker .hardware label {
+.pins .gone,
+.pins .mute span {
+  visibility: hidden;
+}
+.pins .gone i {
+  pointer-events: none;
+}
+
+/* The dock: one tab a mount, and what it takes */
+.dock {
+  grid-area: dock;
+  min-width: 0;
+  position: relative;
+}
+.tabs {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  min-height: 40px;
-  border-bottom: 1px solid var(--thin);
-  letter-spacing: 0.4px;
-  cursor: pointer;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-.hardware select {
-  width: 59%;
-  color: white;
-  padding: 8px 4px;
-  font: 600 19px Barlow;
-  border: 0;
-  background: #0a121c;
-  height: auto;
+.tabs::-webkit-scrollbar {
+  display: none;
 }
-#sightGrid {
+.tabs kbd {
+  margin: 0 8px 0 0;
+}
+.tabs button + kbd {
+  margin: 0 0 0 8px;
+}
+#locker .tabs button {
+  pointer-events: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin-top: 10px;
+  gap: 1px;
+  flex: 1 0 auto;
+  height: 52px;
+  padding: 7px 14px 0;
+  align-content: start;
+  justify-items: start;
+  font: 600 18px/1.05 Barlow;
+  color: #c4d2da;
+  border-bottom: 2px solid transparent;
 }
-#locker #sightGrid button {
-  display: grid;
-  justify-items: center;
-  height: auto;
-  padding: 9px 0;
-  gap: 6px;
-  border: 1px solid var(--thin);
+#locker .tabs small {
   font: 11px Plex;
+  color: var(--muted);
 }
-#locker #sightGrid svg {
-  width: 33px;
-  height: 33px;
+#locker .tabs button:hover {
+  color: white;
+  border-color: #dbe8ee55;
+}
+#locker .tabs button[aria-selected='true'] {
+  color: white;
+  border-color: var(--warm);
+}
+#locker .tabs .shut span {
+  color: #93a5af;
+}
+.tray {
+  height: clamp(146px, 22.5vh, 200px);
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c4d8e24d transparent;
+  touch-action: pan-x;
+  border-top: 1px solid var(--edge);
+  margin-top: -1px;
+  padding: 10px 0 8px;
+}
+.tray > div {
+  display: flex;
+  gap: 8px;
+  height: 100%;
+}
+.tray .closed {
+  font: 600 20px Barlow;
+  color: #c4d2da;
+  margin: 30px 14px;
+}
+#locker .card {
+  position: relative;
+  flex: 1 0 158px;
+  max-width: 262px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  justify-items: start;
+  align-items: start;
+  gap: 1px;
+  padding: 6px 12px 9px;
+  background: var(--panel);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  text-align: left;
+  transition: background 0.12s;
+}
+#locker .card:focus-visible {
+  outline-offset: -2px;
+}
+#locker .card:hover,
+#locker .card:focus-visible {
+  background: #1d2b34f0;
+}
+#locker .card[aria-checked='true'] {
+  box-shadow: inset 0 0 0 2px var(--warm);
+  background: #261d17e6;
+}
+.card .shot {
+  justify-self: center;
+  height: 100%;
+  aspect-ratio: 176 / 128;
+  max-width: 100%;
+  transition: transform 0.18s ease-out;
+}
+.card .gunShot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3;
+  align-self: center;
+}
+.card:hover .shot {
+  transform: scale(1.06);
+}
+.card .swatch {
+  width: 100%;
+  aspect-ratio: auto;
+  height: calc(100% - 6px);
+  border-radius: 5px;
+}
+.card .shot svg {
+  width: 100%;
+  height: 100%;
   stroke-width: 1.3;
+  color: #c8d5dc;
 }
-#sightGrid .hot {
-  fill: #ff794a;
-  stroke: none;
+.card .shot[data-dot='1']:after,
+.card .shot[data-dot='2']:after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  top: 58%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3324;
 }
-#locker .tip {
-  font: 12px/1.55 Plex;
-  color: #aabcc7;
-  margin: 5px 0 6px;
-  min-height: 18px;
+.card .shot[data-dot='2']:after {
+  background: #35ff60;
 }
+.card strong {
+  font: 600 19px/1.1 Barlow;
+  color: white;
+}
+.card span {
+  font: 12px/1.35 Plex;
+  color: #b3c3cc;
+  white-space: normal;
+}
+.card em {
+  font: 600 13px/1.2 Barlow;
+  color: var(--warm);
+  margin: 0;
+  min-height: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 9px;
+}
+.card u {
+  text-decoration: none;
+}
+.card .up {
+  color: var(--good);
+}
+.card .down {
+  color: var(--bad);
+}
+.card .up:before {
+  content: '▲ ';
+  font-size: 8px;
+}
+.card .down:before {
+  content: '▼ ';
+  font-size: 8px;
+}
+.card.barred .swatch {
+  opacity: 0.6;
+}
+.card.barred span:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 7px;
+  margin: 0 7px 0 1px;
+  border-radius: 1.5px;
+  background: currentColor;
+  box-shadow:
+    0 -4px 0 -1.5px #0c1419,
+    0 -4px 0 0 currentColor;
+}
+#locker .card.landed {
+  animation: landed 0.38s ease-out;
+}
+@keyframes landed {
+  0% {
+    background: #ff9a57;
+  }
+}
+
+/* Foot */
 .kitFoot {
-  border-top: 1px solid var(--thin);
-  border-bottom: 0;
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 max(clamp(10px, 2vh, 22px), env(safe-area-inset-bottom));
 }
-.kitFoot span {
-  text-align: center;
-  max-width: 48vw;
-  line-height: 1.5;
+.kitFoot #kitStatus {
+  flex: 1;
+  font: 13px Plex;
+  color: #c4d2da;
+  text-align: right;
 }
-#locker #equip {
-  min-width: min(235px, 27vw);
-  height: clamp(45px, 6.5vh, 67px);
+#locker .kitFoot button {
+  height: clamp(44px, 6.2vh, 58px);
+  border-radius: 8px;
+  font: 600 19px Barlow;
+  padding: 0 18px;
+  gap: 10px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  white-space: nowrap;
+}
+#locker .kitFoot button:hover:enabled {
+  background: #22313a;
+}
+#locker .kitFoot button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.kitFoot em {
+  margin: 0;
+  font: 12px Plex;
+  color: var(--muted);
+  min-width: 9ch;
+  text-align: right;
+}
+#locker #testFire {
+  touch-action: none;
+}
+#locker #testFire:active {
+  background: #46301f;
+  box-shadow: inset 0 0 0 2px var(--warm);
+}
+#locker .kitFoot #equip {
+  min-width: min(230px, 26vw);
   justify-content: space-between;
   background: var(--warm);
-  color: #180f09;
-  font: 800 22px Barlow;
-  padding: 0 21px;
+  color: #190e06;
+  font: 800 21px Barlow;
+  box-shadow: none;
 }
-#locker #equip:hover {
-  background: #ffc18e;
+#locker .kitFoot #equip:hover {
+  background: #ffb98a;
 }
-#locker #equip b {
-  font: 24px Plex;
-}
-#locker #resetKit {
-  border: 1px solid var(--thin);
-  font-size: 16px;
-}
+
 #editAfterDeath {
   position: fixed;
   left: 50%;
@@ -343,6 +676,12 @@ body.inLocker > :not(#world, #locker) {
   box-shadow: 0 8px 26px #01070e66;
   white-space: nowrap;
 }
+#editAfterDeath kbd {
+  font: 12px Plex;
+  padding: 4px 7px;
+  border: 1px solid #c9d5dd70;
+  border-radius: 3px;
+}
 #editAfterDeath span {
   font: 12px Plex;
   color: #ffbc8b;
@@ -352,135 +691,193 @@ body.inLocker > :not(#world, #locker) {
 #editAfterDeath:hover {
   background: #243947;
 }
-@media (max-width: 1040px) {
-  .kitHead span {
+
+@media (max-width: 1180px) {
+  .bay {
+    grid-template-columns: minmax(150px, 17vw) minmax(0, 1fr) minmax(170px, 19vw);
+  }
+  .tabs kbd,
+  #locker .tabs small {
     display: none;
   }
-  .kitBody {
-    gap: 2vw;
-    grid-template-columns: 140px minmax(0, 1fr) 232px;
+  #locker .tabs button {
+    height: 38px;
+    padding: 0 12px;
+    align-content: center;
+    font-size: 17px;
   }
-  .primaryList span {
-    font-size: 9px;
+}
+@media (pointer: coarse) {
+  #locker .kitHead kbd,
+  #locker .kitFoot kbd,
+  .tabs kbd {
+    display: none;
   }
-  #locker .primaryList button {
-    padding: 0 8px;
-  }
-  #locker .kitHead nav button {
-    min-width: 85px;
-    padding: 0 9px;
+}
+
+/* A phone on its side: one strip above, one below, the gun between them. */
+@media (max-height: 560px) {
+  .bay {
+    grid-template:
+      'head foot foot' auto 'ident stage stats' minmax(0, 1fr) 'dock dock dock' auto / minmax(120px, 17vw)
+      minmax(0, 1fr) 150px;
+    --pad: 12px;
   }
   .kitHead {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    display: flex;
+    padding-top: 6px;
     gap: 6px;
   }
-  #locker dt {
-    font-size: 9px;
-    letter-spacing: 0;
-  }
-  #locker {
-    --pad: 2.8vw;
-  }
-}
-@media (max-height: 740px) {
-  #locker .hardware label {
-    min-height: 39px;
-  }
-  #locker .tip {
-    font-size: 11px;
-    min-height: 26px;
-    margin: 6px 0;
-  }
-  #locker #sightGrid button {
-    padding: 5px 0;
-  }
-  #locker #sightGrid svg {
-    height: 26px;
-  }
-  .kitBody {
-    padding: 14px 0;
-  }
-  #locker h4 {
-    padding-bottom: 9px;
-  }
-}
-@media (max-width: 810px), (max-height: 560px) {
-  #locker {
-    --pad: 4vw;
-  }
-  .lockerFrame {
-    display: block;
-    height: auto;
-    min-height: 0;
-  }
-  .kitHead {
-    height: 62px;
-    gap: 3px;
-  }
-  .kitHead > div,
-  .kitHead small,
-  #cancelKit kbd {
+  .kitTitle {
     display: none;
+  }
+  #locker #cancelKit {
+    order: -1;
+    height: 44px;
+    font-size: 16px;
+    padding: 0 8px 0 2px;
   }
   #locker .kitHead nav button {
-    min-width: 0;
-    padding: 0 8px;
-  }
-  #locker button {
+    height: 44px;
     padding: 0 9px;
-    font-size: 16px;
-    height: 39px;
+    gap: 6px;
   }
-  .kitBody {
-    display: block;
+  .kitHead nav .shot {
+    width: 58px;
   }
-  .primaryList {
+  .kitHead nav b {
     display: none;
-  }
-  .bench {
-    display: block;
-  }
-  .kitName {
-    position: relative;
-    padding-top: 4px;
-  }
-  #locker .kitName select {
-    font-size: 38px;
-  }
-  #inspect {
-    height: clamp(175px, 34vh, 310px);
-  }
-  #kitStats {
-    margin: 2px 0 14px;
-    gap: 3px;
-    padding: 7px 0 0;
-  }
-  #kitStats dd {
-    font: 600 23px Barlow;
-  }
-  #locker dt {
-    font-size: 10px;
   }
   .kitFoot {
-    position: sticky;
-    bottom: 0;
-    min-height: 67px;
-    background: #0b141bf5;
+    grid-column: 2 / 4;
+    grid-row: 1;
+    justify-self: end;
+    padding: 6px 0 0;
     gap: 6px;
   }
-  #locker #equip {
-    font-size: 16px;
-    padding: 0 10px;
-    min-width: auto;
-    gap: 8px;
+  #locker .kitFoot button {
+    height: 44px;
+    font-size: 17px;
+    padding: 0 12px;
   }
-  #locker #resetKit {
+  #locker .kitFoot #equip {
+    min-width: 0;
+    font-size: 17px;
+  }
+  #equip b,
+  #undoKit span,
+  #testAmmo {
     display: none;
   }
-  .kitFoot span {
-    font: 10px/1.35 Plex;
-    text-align: left;
-    letter-spacing: 0.2px;
+  .kitFoot #kitStatus {
+    position: absolute;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
   }
+  .ident {
+    padding-top: 8px;
+  }
+  .ident small,
+  .ident p {
+    font-size: 12px;
+  }
+  .ident h2 {
+    font-size: 38px;
+    margin: 0 0 4px;
+  }
+  .stage {
+    margin: 0 -14px;
+  }
+  #kitStats {
+    margin-top: 8px;
+    gap: 4px;
+  }
+  #kitStats > div {
+    gap: 1px 6px;
+  }
+  #kitStats dt {
+    font-size: 13px;
+  }
+  #kitStats dd {
+    font-size: 14px;
+  }
+  #kitStats em {
+    font-size: 11px;
+    margin-right: 5px;
+  }
+  #kitStats small {
+    font-size: 10px;
+  }
+  #kitStats i {
+    height: 3px;
+  }
+  #locker .tabs button {
+    height: 40px;
+    font-size: 15px;
+    padding: 0 9px;
+  }
+  .tray {
+    height: 88px;
+    padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+  }
+  #locker .card {
+    flex: 0 0 auto;
+    min-width: 150px;
+    max-width: 216px;
+    grid-template: auto auto auto / 74px auto;
+    align-content: center;
+    gap: 1px 9px;
+    padding: 4px 12px 4px 6px;
+  }
+  .card .shot {
+    grid-row: 1 / 4;
+    width: 74px;
+    height: auto;
+    align-self: center;
+  }
+  .tray[data-kind='gun'] .card {
+    grid-template-columns: 92px auto !important;
+  }
+  .card .gunShot {
+    width: 92px;
+  }
+  .card .swatch {
+    height: 46px;
+  }
+  .card strong {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .card span {
+    display: none;
+  }
+  .tray:is([data-kind='gun'], [data-kind='finish']) .card span {
+    display: block;
+    font-size: 11px;
+  }
+  .card em {
+    font-size: 12px;
+    max-width: 118px;
+    min-height: 0;
+  }
+  .pins b {
+    display: none;
+  }
+  #locker .pins small {
+    font: 600 15px Barlow;
+    color: white;
+  }
+  .pins span {
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 810px), (max-height: 560px) {
   #editAfterDeath {
     font-size: 16px;
     gap: 8px;
@@ -491,109 +888,100 @@ body.inLocker > :not(#world, #locker) {
     white-space: normal;
   }
 }
-#locker .kitName select {
-  height: auto;
-  display: block;
-  line-height: 1.12;
-}
-#locker .kitName label {
-  align-self: start;
-}
-#locker .kitHead nav span {
-  padding: 0 6px 0 0;
-  border: none;
-}
-#locker .kitHead nav button {
-  border: 1px solid var(--thin);
-}
-#locker .kitHead nav button[aria-pressed='true'] {
-  border-color: #e69d6d9c;
-}
-#locker:focus {
-  outline: 0;
-}
-#inspect span {
-  bottom: 0;
-}
-@media (min-width: 811px) and (max-width: 1170px) {
-  .kitHead span {
-    display: none;
+
+/* A phone held upright, and any narrow window. */
+@media (max-width: 760px) and (min-height: 561px) {
+  .bay {
+    grid-template:
+      'head' auto 'ident' auto 'stage' minmax(150px, 1fr)
+      'stats' auto 'dock' auto 'foot' auto / minmax(0, 1fr);
+    --pad: 14px;
   }
-}
-@media (max-width: 810px), (max-height: 560px) {
-  .kitHead nav span {
-    display: none;
-  }
-  #locker .kitName select {
-    height: 46px;
-  }
-  #inspect {
-    height: clamp(173px, 30vh, 286px);
-  }
-  .kitFoot {
-    box-shadow: 0 -8px 21px #08111888;
-  }
-}
-#locker .kitHead nav em {
-  font: 10px Plex;
-  display: block;
-  letter-spacing: 0.25px;
-  color: #b5c6ce;
-  margin-top: 1px;
-}
-#locker .kitHead nav button[aria-pressed='true'] em {
-  color: #ffd5b0;
-}
-@media (min-width: 1150px) {
-  #locker .kitHead nav button {
-    height: 53px;
-    min-width: 134px;
-  }
-}
-@media (max-width: 810px), (max-height: 560px) {
-  #locker .kitHead nav em {
-    font-size: 9px;
-  }
-  #locker .kitHead nav button {
-    min-width: 60px;
-    padding: 0 6px;
-  }
-  #locker .kitHead nav {
-    gap: 2px;
-  }
-}
-/* A phone on its side: the gun stays in view while the parts scroll past. */
-@media (max-height: 560px) and (min-width: 600px) {
   .kitHead {
-    height: 50px;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
   }
-  .kitBody {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 38%);
-    align-items: start;
-    gap: 3vw;
-    padding: 8px 0;
+  .kitHead nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
-  .bench {
-    position: sticky;
-    top: 6px;
+  #locker .kitHead nav button {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 8px;
   }
-  #locker .kitName select {
-    font-size: 30px;
-    height: 38px;
+  .kitHead nav .shot {
+    width: 100%;
+    max-width: 88px;
   }
-  #inspect {
-    height: calc(100vh - 262px);
-    min-height: 110px;
+  #locker #cancelKit {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ident h2 {
+    font-size: 46px;
+    margin: 0;
+  }
+  .ident p {
+    max-width: none;
+  }
+  .stage {
+    margin: 0 -8px;
   }
   #kitStats {
-    margin: 0;
-    padding-top: 5px;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+    margin: 6px 0;
+  }
+  #kitStats dt {
+    font-size: 14px;
   }
   #kitStats dd {
-    font-size: 17px;
+    font-size: 16px;
+  }
+  .tray {
+    height: 146px;
+  }
+  #locker .card {
+    flex: 0 0 168px;
+  }
+  .pins span {
+    padding: 5px 9px;
+  }
+  .pins b {
+    font-size: 15px;
+  }
+  .pins small {
+    font-size: 10px;
   }
   .kitFoot {
-    min-height: 56px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kitFoot #kitStatus {
+    order: -1;
+    flex: 1 0 100%;
+    text-align: center;
+  }
+  .kitFoot #kitStatus:empty {
+    display: none;
+  }
+  #locker .kitFoot button {
+    padding: 0 13px;
+  }
+  #locker .kitFoot #equip {
+    flex: 1;
+    min-width: 0;
+  }
+  #undoKit span,
+  #testAmmo {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #locker * {
+    transition: none !important;
+    animation: none !important;
   }
 }
