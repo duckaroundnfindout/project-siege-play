@@ -461,6 +461,10 @@ body:has(#sheet[open]) :is(#desk.sheet, #command) {
   display: block;
   margin-bottom: 6px;
 }
+#sheet .connection label[for] {
+  min-height: 0;
+  border: 0;
+}
 #sheet .connection p {
   font-size: 14px;
 }
@@ -473,4 +477,37 @@ body:has(#sheet[open]) :is(#desk.sheet, #command) {
   border: 1px solid #ffffff40;
   color: #eef1ec;
   background: #171d21;
+}
+#sheet .ticket {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px;
+  font: 16px Plex;
+  color: #eef1ec;
+  border: 1px solid #ffffff40;
+  background: #171d21;
+}
+#sheet #backupSteps button,
+#sheet #readInvite,
+#sheet #makeBackup {
+  width: 100%;
+  margin: 8px 0 16px;
+  min-height: 44px;
+}
+#sheet #backupState {
+  color: #ffb27d;
+}
+#sheet :is(#backupText, #backupAnswer, #inviteLink) {
+  user-select: text;
+  scroll-margin-block: 8px 80px;
+}
+#sheet :is(#acceptBackup, #copyBackup, #readInvite) {
+  scroll-margin-bottom: 80px;
+}
+#sheet #relayOnly {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: #ffb27d;
 }
