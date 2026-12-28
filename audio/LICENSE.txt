@@ -1,7 +1,7 @@
 PROJECT SIEGE  /  Audio recording credits
 
 Every gunshot, explosion and street echo is original. They are calculated by
-tools/make-guns.ts with no recording involved: gun0.wav to gun11.wav,
+tools/make-guns.ts with no recording involved: gun0.wav to gun14.wav,
 street.wav, indoors.wav, far.wav, blastnear.wav and blastdistant.wav.
 
 The reload parts and boots below are recordings. The listed sounds are released under Creative Commons Zero (CC0 1.0).

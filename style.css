@@ -1363,12 +1363,13 @@ button.primary:disabled {
 #keyMessage {color:#ffbc73}
 
 /* Front door and private-room briefing */
-#desk[data-screen=menu] .nav {width:clamp(370px,31vw,540px);gap:6px}
+#desk[data-screen=menu] .nav {width:clamp(395px,32vw,560px);gap:6px}
 #desk .nav .rooms{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #desk .nav .rooms[hidden]{display:none}
 #desk .nav .rooms .full{grid-column:1/-1}
-#desk .nav button{border-left:2px solid #a9c2d055;border-bottom:1px solid #d2e6ff1a;background:#0a151fc7;height:clamp(42px,6.4vh,78px);padding:0 17px;gap:13px;letter-spacing:.7px;font:600 clamp(18px,2.6vh,29px) Barlow;transition:background .17s}
+#desk .nav button{border-left:2px solid #a9c2d055;border-bottom:1px solid #d2e6ff1a;background:#0a151fc7;height:clamp(40px,5.95vh,75px);padding:0 12px;gap:9px;letter-spacing:.7px;font:600 clamp(17px,min(2.6vh,1.52vw),27px) Barlow;transition:background .17s}
 #desk .nav button.featured{background:#ff9b5d;color:#160e05;font-weight:800;font-size:clamp(23px,3.4vh,36px);border:0;height:clamp(52px,8vh,92px)}
+#desk .nav button em{white-space:nowrap}
 #desk .nav button.featured em{font-size:13px}
 #desk .nav button:hover,#desk .nav button:focus-visible{background:#324657;border-color:#ffad79}
 #desk .nav button.featured:hover,#desk .nav button.featured:focus-visible{background:#ffc094}
@@ -1386,8 +1387,8 @@ button.primary:disabled {
 #desk header {border-bottom:1px solid #e2f1ff30;top:3vh;padding-bottom:1.5vh}
 #desk footer {bottom:3vh}
 @media(max-width:860px),(max-height:600px){
- #desk[data-screen=menu] .nav{width:min(90vw,370px)}
- #desk .nav button{height:40px;font-size:17px;gap:8px;padding:0 10px}
+ #desk[data-screen=menu] .nav{width:min(94vw,390px)}
+ #desk .nav button{height:40px;font-size:min(4.4vw,17px);gap:6px;padding:0 7px}
  #desk .nav button.featured{height:46px;font-size:21px}
  #desk .nav button svg{width:17px}
  #desk.sheet :is(#edit,#editSetup) em{font-size:10px}
@@ -1551,3 +1552,455 @@ button.primary:disabled {
 }
 #desk .nav #rush {color:#9ff5d6; border-color:#79dcbc; background:#103330e3}
 #desk .nav #rush:is(:hover,:focus-visible) {color:#071611; background:#9ff5d6}
+
+/* The home screen has a fixed number of actions. Reserve actual rows for
+   the masthead and footer so neither can cover the navigation. */
+#desk[data-screen='menu']:not(.sheet) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(8px, 2vh, 22px);
+  align-items: center;
+  padding: max(2.5vh, env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
+    max(2.5vh, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+}
+#desk[data-screen='menu'] :is(header, footer) {
+  position: static;
+  white-space: nowrap;
+}
+#desk[data-screen='menu'] footer {
+  grid-row: 3;
+}
+#desk[data-screen='menu']:not(.sheet) #panel {
+  grid-row: 2;
+  width: min(100%, clamp(395px, 33vw, 560px));
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#desk[data-screen='menu'] #panel .title {
+  width: min(100%, 52vh);
+  margin-bottom: clamp(14px, 3.5vh, 40px);
+}
+#desk[data-screen='menu'] #panel .nav {
+  width: 100%;
+  zoom: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+#desk[data-screen='menu'] .rooms {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#desk[data-screen='menu'] .nav button {
+  min-width: 0;
+  white-space: nowrap;
+}
+#desk[data-screen='menu'] .nav button svg {
+  flex: none;
+}
+@media (max-width: 620px) {
+  #desk[data-screen='menu'] header {
+    gap: 7px;
+    letter-spacing: 0.5px;
+  }
+  #desk[data-screen='menu'] header b {
+    letter-spacing: 1px;
+    margin: 0;
+  }
+  #desk[data-screen='menu'] header :is(b + span, strong) {
+    display: none;
+  }
+  #desk[data-screen='menu'] #panel .nav button:not(.featured) {
+    font-size: clamp(14px, 4.2vw, 17px);
+    letter-spacing: 0.4px;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  #desk[data-screen='menu'] .nav button em {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  #desk[data-screen='menu'] #panel .nav .featured em {
+    font-size: 12px;
+  }
+}
+@media (max-width: 359px) {
+  #desk[data-screen='menu'] .rooms button:has(em) svg {
+    display: none;
+  }
+}
+@media (orientation: portrait) {
+  #desk[data-screen='menu'] #panel {
+    justify-self: center;
+  }
+  #desk[data-screen='menu'] #panel .nav button:not(.featured) {
+    height: clamp(40px, 6vh, 55px);
+  }
+  #desk[data-screen='menu'] #panel .title {
+    width: min(88%, 42vh);
+  }
+  #desk[data-screen='menu'] footer {
+    min-height: 45px;
+  }
+  #desk[data-screen='menu'] #careerCard {
+    display: none;
+  }
+}
+@media (max-height: 690px) and (orientation: landscape) {
+  #desk[data-screen='menu'] #panel .title {
+    width: 38vh;
+    margin-bottom: 2vh;
+  }
+  #desk[data-screen='menu'] #panel .title small {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  #desk[data-screen='menu'] footer > span {
+    display: none;
+  }
+}
+@media (max-height: 550px) and (orientation: portrait) {
+  #desk[data-screen='menu']:not(.sheet) {
+    padding-block: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  #desk[data-screen='menu'] header,
+  #desk[data-screen='menu'] #panel .title small {
+    display: none;
+  }
+  #desk[data-screen='menu'] #panel .title {
+    width: 30vh;
+    margin-bottom: 5px;
+  }
+  #desk[data-screen='menu'] :is(.rooms, .nav) {
+    gap: 4px;
+  }
+  #desk[data-screen='menu'] footer {
+    min-height: 62px;
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #desk[data-screen='menu']:not(.sheet):has(~ #goFull:not([hidden])) {
+    grid-template-rows: auto minmax(0, 1fr) 62px;
+  }
+}
+@media (max-width: 539px) and (orientation: landscape) {
+  #desk[data-screen='menu'] #panel .nav :is(em, svg) {
+    display: none;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #desk[data-screen='menu']:not(.sheet) {
+    display: flex;
+    align-items: center;
+    padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+  }
+  #desk[data-screen='menu'] :is(header,footer) {
+    display: none;
+  }
+  #desk[data-screen='menu']:not(.sheet) #panel {
+    width: min(100%, 760px);
+  }
+  #desk[data-screen='menu'] #panel .title {
+    width: min(42vh, 194px);
+    margin-bottom: 10px;
+  }
+  #desk[data-screen='menu'] #panel .title small {
+    display: none;
+  }
+  #desk[data-screen='menu'] #panel .nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  #desk[data-screen='menu'] #panel .nav .rooms {
+    display: contents;
+  }
+  #desk[data-screen='menu'] #panel .nav :is(button.featured, .rooms button) {
+    grid-column: auto;
+    height: clamp(40px, 14vh, 57px);
+    font-size: clamp(14px, 2.55vw, 18px);
+    padding-inline: 8px;
+    gap: 6px;
+    letter-spacing: .4px;
+  }
+  #desk[data-screen='menu'] #panel .nav .featured em {
+    display: none;
+  }
+  body:has(#desk[data-screen='menu']) #goFull {
+    bottom: auto;
+    top: max(6px, env(safe-area-inset-top));
+    height: 38px;
+  }
+}
+
+/* Private rooms and local play. Tall content scrolls in the panel only. */
+#desk.sheet[data-screen]:not(.armory) #panel {
+  min-width: 0;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  scroll-padding-block: 10px;
+}
+#desk.sheet[data-screen]:not(.armory) .form {
+  grid-template-columns: minmax(0, 1fr);
+}
+#desk.sheet[data-screen]:not(.armory) :is(.form, .row, label, button) {
+  min-width: 0;
+}
+#desk.sheet[data-screen]:not(.armory) :is(#edit, #editSetup, #invite) {
+  height: auto;
+  overflow-wrap: anywhere;
+  padding-block: 7px;
+}
+#desk.sheet[data-screen]:not(.armory) .row b {
+  text-align: right;
+}
+@media (max-width: 760px), (max-height: 640px), (orientation: portrait) {
+  #desk.sheet[data-screen]:not(.armory) :is(header, footer) {
+    display: none;
+  }
+  #desk.sheet[data-screen]:not(.armory) {
+    align-items: center;
+    padding-block: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom));
+    padding-inline: max(4vw,env(safe-area-inset-left)) max(4vw,env(safe-area-inset-right));
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel {
+    width: min(100%, 480px);
+    max-height: 100%;
+    padding-right: 0;
+  }
+  #desk.sheet[data-screen]:not(.armory) :is(select,input) {
+    width: 66%;
+    padding-inline: 6px;
+    font-size: 16px;
+  }
+  #desk.sheet[data-screen]:not(.armory) .row {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  #desk.sheet[data-screen]:not(.armory) .tools button {
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+  #desk.sheet[data-screen]:not(.armory) button {
+    min-height: 38px;
+  }
+  body:has(#desk.sheet[data-screen]:not(.armory):not([hidden])) #goFull {
+    display: none;
+  }
+}
+@media (max-height: 640px) and (min-width: 540px) {
+  #desk.sheet[data-screen]:not(.armory) #panel:has(:is(#create, #roster, .tools)) {
+    width: min(100%, 900px);
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel:has(:is(#create, #roster, .tools)) .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    column-gap: 18px;
+    align-items: center;
+  }
+  #desk.sheet[data-screen='setup'] .form > :is(label:has(#seats), #squadRules,label:has(#mode),#rules) {
+    grid-column: 1;
+  }
+  #desk.sheet[data-screen='setup'] .form > :is(label:has(#kind),label:has(#layout),button) {
+    grid-column: 2;
+  }
+  #desk.sheet[data-screen='setup'] .form {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5,auto);
+  }
+  #desk.sheet[data-screen='brief'] #roster {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    align-self: start;
+  }
+  #desk.sheet[data-screen='brief'] .form > :not(#roster) {
+    grid-column: 2;
+  }
+  #desk.sheet[data-screen='brief'] #panel > p {
+    max-width: none;
+  }
+  #desk.sheet[data-screen='pause'] .tools {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+  }
+  #desk.sheet[data-screen='pause'] #panel:has(.tools) .form > :is(p,#leave) {
+    grid-column: 2;
+  }
+}
+@media (max-height: 470px) and (min-width: 540px) {
+  #desk.sheet[data-screen]:not(.armory) #panel .form {
+    gap: 4px 12px;
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel :is(button,select,input) {
+    height: auto;
+    min-height: 37px;
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel button {
+    padding-inline: 8px;
+    gap: 5px;
+    letter-spacing: .5px;
+    font-size: 15px;
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel p {
+    margin: 1px 0;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 650px) {
+  #desk[data-screen='menu'] #panel .title {
+    width: min(75%, 34vh);
+    margin-bottom: 10px;
+  }
+  #desk[data-screen='menu'] #panel .title small {
+    display: none;
+  }
+  #desk[data-screen='menu'] #panel .nav,
+  #desk[data-screen='menu'] .nav .rooms {
+    gap: 4px;
+  }
+}
+#desk.sheet[data-screen] #panel :is(#editSetup, #edit) em {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#desk.sheet[data-screen] #panel :is(#editSetup, #edit) {
+  overflow-wrap: normal;
+  gap: 7px;
+}
+#desk.sheet[data-screen='brief'] #panel :is(#warm, #go, #back) {
+  min-width: 0;
+  padding-inline: 8px;
+  gap: 6px;
+  font-size: clamp(15px, 2vw, 19px);
+  letter-spacing: .6px;
+}
+@media (min-height: 641px), (max-width: 539px) {
+  #desk.sheet[data-screen='brief'] #panel .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #desk.sheet[data-screen='brief'] #panel .form > :not(#warm, #go) {
+    grid-column: 1 / -1;
+  }
+  #desk.sheet[data-screen='brief'] #roster {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 0 12px;
+  }
+  #desk.sheet[data-screen='brief'] #roster .row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 10px;
+    letter-spacing: .3px;
+    padding: 4px 0;
+  }
+  #desk.sheet[data-screen='brief'] #roster b {
+    font-size: 16px;
+  }
+}
+@media (max-height: 800px) {
+  #desk.sheet[data-screen='brief'] #panel .form {
+    row-gap: 4px;
+  }
+  #desk.sheet[data-screen='brief'] #panel :is(#warm, #go, #back) {
+    height: 40px;
+  }
+}
+@media (max-width: 539px) {
+  #desk.sheet[data-screen]:not(.armory) h3 {
+    font-size: 11px;
+    letter-spacing: .9px;
+  }
+  #desk.sheet[data-screen='brief'] #panel #go::after {
+    display: none;
+  }
+}
+@media (max-width: 539px) and (max-height: 640px) {
+  #desk.sheet[data-screen]:not(.armory) #panel .form {
+    gap: 4px;
+  }
+  #desk.sheet[data-screen]:not(.armory) #panel p {
+    margin: 3px 0;
+    font-size: 13px;
+  }
+}
+@media (min-width: 540px) and (max-height: 640px) {
+  #desk.sheet[data-screen='brief']:not(.armory) {
+    padding-block: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom));
+    background-image: linear-gradient(90deg, #040b10ee, #07121bd1),url(title.webp);
+  }
+  #desk.sheet[data-screen='brief'] #panel .form {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.18fr);
+  }
+  #desk.sheet[data-screen='brief'] #panel #roster .row {
+    padding: 4px 0;
+  }
+  #desk.sheet[data-screen='brief'] #panel .form > #back {
+    grid-column: 1;
+    grid-row: 6;
+    align-self: end;
+  }
+  #desk.sheet[data-screen='brief'] #panel #roster {
+    grid-row: 1 / 6;
+  }
+  #desk.sheet[data-screen='setup'] #panel select {
+    padding-inline: 4px;
+    font-size: clamp(14px, 2.45vw, 17px);
+  }
+  #desk.sheet.sandbox #panel select {
+    font: 600 16px Barlow;
+    text-transform: none;
+  }
+}
+
+/* Keep long prompts and objective text inside the arena viewport. */
+@media (max-width: 760px), (max-height: 480px) {
+  #desk + #hud :is(#mission, #grid) {
+    max-width: 34vw;
+    overflow-wrap: anywhere;
+  }
+  #desk + #hud :is(#prompt, #notice) {
+    width: max-content;
+    max-width: 88vw;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  #desk + #hud #notice {
+    top: max(82px, 22vh);
+    letter-spacing: 1px;
+  }
+  body:not(.touchPlay) #desk + #hud #mag {
+    max-width: 39vw;
+  }
+}
+
+/* Scale the interface independently of the world and its render resolution.
+   Keep the atlas and the weapon preview in viewport coordinates. */
+@media (min-width: 2200px) and (min-height: 1260px) {
+  :root { --menu-scale: 1.2 }
+  #desk[data-screen='menu'] #panel,
+  #desk #careerCard,
+  #front #staging .operationBody,
+  #front #staging .operationBar,
+  #front #staging .opFoot,
+  #front #command .table section,
+  #front #toastWar,
+  #locker .bay > :is(.kitHead, .ident, #kitStats, .dock, .kitFoot),
+  body #sheet {
+    zoom: var(--menu-scale);
+  }
+  body #sheet {
+    height: calc(100dvh / var(--menu-scale));
+  }
+  body #front #command .table section {
+    max-height: calc(94dvh / var(--menu-scale));
+  }
+}
+@media (min-width: 3000px) and (min-height: 1700px) {
+  :root { --menu-scale: 1.6 }
+}
+@media (min-width: 4600px) and (min-height: 2400px) {
+  :root { --menu-scale: 2 }
+}

@@ -386,3 +386,62 @@ body:has(#sheet[open]) :is(#desk.sheet, #command) {
 #front #staging .opOnline button {
   justify-content: center;
 }
+
+/* Settings belong to the side sheet. Account for wrapped navigation
+   when jumping between groups, including with touch-sized controls. */
+#sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  grid-template-rows: auto minmax(0,1fr);
+}
+#sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) .sheetBody {
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 82px;
+}
+#sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) nav {
+  gap: 1px 14px;
+}
+#sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) section {
+  scroll-margin-top: 64px;
+}
+@media (max-width: 520px) {
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) nav {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr 1fr;
+    padding-block: 2px;
+    gap: 0 4px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) nav button {
+    height: 38px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) section {
+    scroll-margin-top: 80px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) header {
+    padding-block: 13px 5px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) footer button {
+    padding-inline: 6px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) label {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.16fr);
+    gap: 9px;
+  }
+}
+@media (max-height: 480px) {
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) nav {
+    padding-block: 3px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) :is(nav button,footer button) {
+    height: 38px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) section {
+    scroll-margin-top: 44px;
+    padding-block: 10px;
+  }
+  #sheet[open]:is([aria-label="Settings"], [aria-label="Keyboard"]) footer {
+    padding-block: 5px;
+  }
+}
