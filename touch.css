@@ -636,7 +636,7 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
 #homeHint button:after {
   content: none;
 }
-#sheet :is(#arrange, #fullscreen) {
+#sheet #fullscreen {
   margin-top: 14px;
 }
 #sheet .noTouch :is([data-group='Touch'], [data-to='Touch']) {
@@ -699,7 +699,7 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
     min-height: 52px;
   }
   #sheet nav button {
-    height: 44px;
+    height: 42px;
   }
   #desk.sheet :is(button, select, input[type='text'], input:not([type])) {
     height: 46px;
@@ -711,45 +711,15 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
   #front #command .table section :is(button, select) {
     height: 46px;
   }
-  #front #staging :is(button, input, .opLoad select) {
-    height: 46px;
-  }
-  #front #staging .opSettings :is(select, button) {
-    height: 44px;
-  }
   #front .operationBar a,
   .opFoot a {
     padding: 14px 0;
-  }
-  #front #command #resumeWar {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
   }
   #editAfterDeath kbd,
   #cancelKit kbd,
   .opFoot span,
   #desk footer div {
     display: none;
-  }
-}
-@media (pointer: coarse) and (max-width: 1000px) {
-  #front #staging .opSettings label {
-    display: block;
-    font-size: 0;
-  }
-  #front #staging .opSettings select {
-    width: 104px;
-    padding: 0 6px;
-  }
-  #front #staging .opSettings button {
-    width: auto;
-    font-size: 17px;
-  }
-  #front .operationBar a {
-    font-size: 17px;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -765,81 +735,10 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
   #sheet footer {
     padding: 8px 0 10px;
   }
-  /* The start button belongs above the fold, whatever else is chosen. */
-  #front #staging #startWar {
-    position: sticky;
-    bottom: 10px;
-    z-index: 2;
-    height: 54px;
-  }
-  #front #staging p,
-  #front #staging .opHeading small,
-  #front #staging .opFoot {
-    display: none;
-  }
-  #front #staging {
-    justify-content: flex-start;
-    gap: 6px;
-  }
-  #front #staging h1 {
-    margin: 4px 0 8px;
-    font-size: 36px;
-  }
-  #front #staging .opLoad {
-    padding-bottom: 14px;
-  }
-  #front .table {
-    width: 92vw;
-    grid-template-columns: 85vh 1fr;
-  }
   #front #command .table #guidance button {
     font-size: 14px;
     letter-spacing: 0;
     line-height: 1.1;
-  }
-  /* Two columns, so every entry of the front door fits on a phone. */
-  #desk[data-screen='menu'] footer,
-  #desk[data-screen='menu'] header strong {
-    display: none;
-  }
-  #desk[data-screen='menu'] {
-    align-items: flex-end;
-    padding-bottom: 14px;
-  }
-  #desk[data-screen='menu'] #panel {
-    width: min(560px, 66vw);
-    max-height: calc(100vh - 62px);
-    overflow-y: auto;
-  }
-  #desk[data-screen='menu'] .title {
-    width: min(230px, 40vh);
-    margin-bottom: 12px;
-  }
-  #desk[data-screen='menu'] .title small {
-    display: none;
-  }
-  #desk[data-screen='menu'] .nav {
-    width: 100%;
-    grid-template-columns: 1fr 1fr;
-  }
-  #desk[data-screen='menu'] .nav .rooms {
-    display: contents;
-  }
-  #desk[data-screen='menu'] .nav button {
-    height: 48px;
-  }
-  #desk[data-screen='menu'] .nav .featured {
-    grid-column: 1 / -1;
-    height: 52px;
-  }
-}
-@media (max-height: 380px) and (orientation: landscape) {
-  #desk[data-screen='menu'] .title {
-    width: 30vh;
-    margin-bottom: 7px;
-  }
-  #desk[data-screen='menu'] .nav button {
-    height: 44px;
   }
 }
 
@@ -964,7 +863,8 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
   font-size: 15px;
 }
 #sheet .grips svg {
-  width: min(68px, 100%);
+  width: min(59px, 100%);
+  height: auto;
   display: block;
 }
 #sheet .grips.mirror svg {
@@ -1003,10 +903,12 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
 #siege-controls [data-action][hidden] {
   display: none !important;
 }
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   #sheet .grips {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+  #sheet .grips button {grid-column: span 2; height: 66px}
+  #sheet .grips button:nth-last-child(-n+2) {grid-column: span 3}
 }
 @media (max-height: 480px) and (orientation: landscape) {
   #sheet .grips button {
@@ -1087,9 +989,10 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
     height: 48px;
   }
 }
-@media (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
+@media (pointer: coarse) and (max-height: 660px) and (orientation: landscape) {
+  body:has(#desk[data-screen='menu']) #goFull,
   body:has(#desk[data-screen='menu']:not([hidden])):not(.arranging, .inLocker) #addSiege:not([hidden]) {
-    top: max(6px, env(safe-area-inset-top));
+    top: calc(max(6px, env(safe-area-inset-top)) + clamp(22px, 8dvh, 42px) - 19px);
     bottom: auto;
     height: 38px;
   }

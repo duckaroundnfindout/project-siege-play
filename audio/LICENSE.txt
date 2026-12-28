@@ -1,8 +1,13 @@
 PROJECT SIEGE  /  Audio recording credits
 
-Every gunshot, explosion and street echo is original. They are calculated by
+The original gunshot, explosion and street echo banks are calculated by
 tools/make-guns.ts with no recording involved: gun0.wav to gun14.wav,
 street.wav, indoors.wav, far.wav, blastnear.wav and blastdistant.wav.
+
+l96.wav is an original mix for Project Siege. Four original effects made
+with Sound (steel action, fabric and kit, rifle report, helmet impacts) were
+edited into individual gestures. They are layered with filtered portions of
+gun10.wav and michorvath's CC0 action, slide, release, rack and insert below.
 
 The reload parts and boots below are recordings. The listed sounds are released under Creative Commons Zero (CC0 1.0).
 https://creativecommons.org/publicdomain/zero/1.0/

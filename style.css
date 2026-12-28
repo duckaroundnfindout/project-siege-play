@@ -1,3 +1,4 @@
+@import './medals.css';
 @font-face {
   font-family: Barlow;
   font-weight: 800;
@@ -133,17 +134,12 @@ footer small {
   touch-action: pan-y;
   scrollbar-color: #b4dbe35c transparent;
 }
-.title {
-  width: min(38vw, 61vh, 620px);
-  margin: 0 0 clamp(28px, 6vh, 88px);
-}
 .title small {
   display: flex;
   align-items: center;
   gap: 14px;
-  font: 600 clamp(16px, 2.9vh, 33px) / 1 Barlow;
+  font: 600 16px / 1 Barlow;
   letter-spacing: 0.56em;
-  margin-bottom: 1.5vh;
   color: var(--lime);
 }
 .title small:before {
@@ -156,11 +152,6 @@ footer small {
   width: 100%;
   display: block;
   fill: #f1f4eb;
-}
-.nav {
-  width: min(330px, 33vw);
-  display: grid;
-  gap: 9px;
 }
 button,
 input,
@@ -475,13 +466,6 @@ input[type='range'] {
     width: 56vw;
     max-height: 79vh;
   }
-  .title {
-    width: min(47vw, 69vh);
-    margin-bottom: 5vh;
-  }
-  .title small {
-    font-size: 14px;
-  }
   header,
   footer {
     font-size: 9px;
@@ -504,10 +488,6 @@ input[type='range'] {
   }
   footer small {
     font-size: 8px;
-  }
-  .nav {
-    width: clamp(220px, 34vw, 300px);
-    gap: 5px;
   }
   button,
   button.sub {
@@ -575,12 +555,6 @@ input[type='range'] {
 @media (orientation: portrait) {
   #panel {
     width: 91vw;
-  }
-  .title {
-    width: 81vw;
-  }
-  .nav {
-    width: 72vw;
   }
   header b + span,
   footer > span,
@@ -650,21 +624,6 @@ button.slim {
 #spec p {
   min-height: 2.8em;
   font-size: 14px;
-}
-@media (max-height: 470px) {
-  .title {
-    width: min(39vw, 55vh);
-    margin-bottom: 3vh;
-  }
-  .title small {
-    font-size: 12px;
-  }
-  .nav button {
-    height: 34px;
-  }
-  #desk:not(.sheet) #panel {
-    max-height: 76vh;
-  }
 }
 #desk.armory {
   background:
@@ -756,7 +715,7 @@ button.slim {
   #hud > div:not(#cross, #hit) {
     zoom: 1.32;
   }
-  #desk :is(header, footer, .form, .nav) {
+  #desk :is(header, footer, .form) {
     zoom: 1.18;
   }
   #panel p {
@@ -774,30 +733,6 @@ button.slim {
 }
 #desk:not(.sheet) #panel {
   overflow: visible;
-}
-.nav button {
-  border: 0;
-  border-left: 2px solid #e1eaf060;
-  background: linear-gradient(90deg, #17252e91, transparent);
-  font: 600 clamp(19px, 2.8vh, 28px) Barlow;
-  transition: padding 0.16s ease;
-}
-.nav button.primary {
-  color: #110f0c;
-  background: var(--lime);
-  border: none;
-  clip-path: none;
-  font-weight: 800;
-}
-.nav button:hover,
-.nav button:focus-visible {
-  border-color: var(--lime);
-  padding-left: 30px;
-  background: #c4d3de26;
-}
-.nav button.primary:hover,
-.nav button.primary:focus-visible {
-  background: #ffab71;
 }
 button.primary:disabled {
   pointer-events: none;
@@ -1326,8 +1261,6 @@ button.primary:disabled {
   #hud.sandbox #sandboxKeys {display:none;}
   #desk.sandbox .tools button {height:34px; font-size:13px;}
   #desk.sandbox .tools button em {display:none;}
-  .nav {gap:4px;}
-  .nav button {font-size:16px; height:clamp(26px,8vh,36px);}
 }
 
 #munition, #throwHint {
@@ -1363,16 +1296,6 @@ button.primary:disabled {
 #keyMessage {color:#ffbc73}
 
 /* Front door and private-room briefing */
-#desk[data-screen=menu] .nav {width:clamp(395px,32vw,560px);gap:6px}
-#desk .nav .rooms{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#desk .nav .rooms[hidden]{display:none}
-#desk .nav .rooms .full{grid-column:1/-1}
-#desk .nav button{border-left:2px solid #a9c2d055;border-bottom:1px solid #d2e6ff1a;background:#0a151fc7;height:clamp(40px,5.95vh,75px);padding:0 12px;gap:9px;letter-spacing:.7px;font:600 clamp(17px,min(2.6vh,1.52vw),27px) Barlow;transition:background .17s}
-#desk .nav button.featured{background:#ff9b5d;color:#160e05;font-weight:800;font-size:clamp(23px,3.4vh,36px);border:0;height:clamp(52px,8vh,92px)}
-#desk .nav button em{white-space:nowrap}
-#desk .nav button.featured em{font-size:13px}
-#desk .nav button:hover,#desk .nav button:focus-visible{background:#324657;border-color:#ffad79}
-#desk .nav button.featured:hover,#desk .nav button.featured:focus-visible{background:#ffc094}
 #desk.sheet button.primary{clip-path:none;background:#ff9959}
 #desk.sheet button.primary:hover{background:#ffb984}
 #desk.sheet button.primary:disabled{background:#96a8b3}
@@ -1387,10 +1310,6 @@ button.primary:disabled {
 #desk header {border-bottom:1px solid #e2f1ff30;top:3vh;padding-bottom:1.5vh}
 #desk footer {bottom:3vh}
 @media(max-width:860px),(max-height:600px){
- #desk[data-screen=menu] .nav{width:min(94vw,390px)}
- #desk .nav button{height:40px;font-size:min(4.4vw,17px);gap:6px;padding:0 7px}
- #desk .nav button.featured{height:46px;font-size:21px}
- #desk .nav button svg{width:17px}
  #desk.sheet :is(#edit,#editSetup) em{font-size:10px}
 }
 
@@ -1550,19 +1469,19 @@ button.primary:disabled {
   color: #e4c98c;
   pointer-events: none;
 }
-#desk .nav #rush {color:#9ff5d6; border-color:#79dcbc; background:#103330e3}
-#desk .nav #rush:is(:hover,:focus-visible) {color:#071611; background:#9ff5d6}
-
-/* The home screen has a fixed number of actions. Reserve actual rows for
-   the masthead and footer so neither can cover the navigation. */
-#desk[data-screen='menu']:not(.sheet) {
+/* Home. Size controls from the space between the masthead and device
+   actions, including when a cutout or browser chrome reduces that space. */
+#desk[data-screen='menu'] {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(8px, 2vh, 22px);
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: clamp(8px, 1.8dvh, 24px);
   align-items: center;
-  padding: max(2.5vh, env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
-    max(2.5vh, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+  padding: max(2dvh, env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
+    max(2dvh, env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+  background-image:
+    linear-gradient(90deg, #020a13ea, #04101e9c 31%, transparent 66%),
+    linear-gradient(#031120b3, transparent 30%, transparent 60%, #020b15dc),
+    url(title.webp);
 }
 #desk[data-screen='menu'] :is(header, footer) {
   position: static;
@@ -1571,166 +1490,223 @@ button.primary:disabled {
 #desk[data-screen='menu'] footer {
   grid-row: 3;
 }
-#desk[data-screen='menu']:not(.sheet) #panel {
+#desk[data-screen='menu'] #panel {
   grid-row: 2;
-  width: min(100%, clamp(395px, 33vw, 560px));
-  max-height: 100%;
+  width: min(100%, clamp(422px, 35vw, 590px));
+  height: 100%;
+  max-height: none;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
   overflow: auto;
   overscroll-behavior: contain;
-  touch-action: pan-y;
 }
-#desk[data-screen='menu'] #panel .title {
-  width: min(100%, 52vh);
-  margin-bottom: clamp(14px, 3.5vh, 40px);
+.title {
+  flex: none;
+  width: min(82%, 54cqh);
+  margin: 0 0 clamp(12px, 3cqh, 28px);
 }
-#desk[data-screen='menu'] #panel .nav {
-  width: 100%;
-  zoom: 1;
-  grid-template-columns: minmax(0, 1fr);
+.title small {
+  font-size: clamp(14px, 2.8cqh, 26px);
+  margin-bottom: 1.4cqh;
 }
-#desk[data-screen='menu'] .rooms {
+.nav {
+  --row: clamp(40px, 7.2cqh, 68px);
+  --space: clamp(4px, .9cqh, 9px);
+  display: grid;
+  gap: clamp(9px, 2cqh, 22px);
+}
+.rooms {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
 }
-#desk[data-screen='menu'] .nav button {
+.rooms h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 clamp(10px, 1.7cqh, 14px)/1.3 Plex;
+  letter-spacing: .14em;
+  color: #deebf2;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px #03101a;
+}
+.rooms h2::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #cfdfed55;
+}
+.rooms button {
   min-width: 0;
+  height: var(--row);
+  padding: 0 clamp(8px, 2.6cqi, 15px);
+  gap: clamp(6px, 1.9cqi, 10px);
+  white-space: nowrap;
+  font: 600 clamp(16px, 4.55cqi, 26px)/1 Barlow;
+  letter-spacing: .025em;
+  color: #f4f7f9;
+  border: 1px solid #c3e5f227;
+  background: #0e1e2bee;
+}
+.rooms button svg {
+  flex: none;
+  width: 1.08em;
+  height: 1.08em;
+  color: #a7c9db;
+  stroke-linecap: round;
+}
+.rooms button em {
+  opacity: 1;
+  color: #b9d0df;
+  font-size: clamp(10px, 2.48cqi, 14px);
+  letter-spacing: 0;
   white-space: nowrap;
 }
-#desk[data-screen='menu'] .nav button svg {
-  flex: none;
+.rooms .featured {
+  grid-column: 1 / -1;
+  height: calc(var(--row) * 1.14);
+  font-size: clamp(20px, 5.7cqi, 34px);
+  font-weight: 800;
+  background: #ff9a58;
+  color: #180f0b;
 }
-@media (max-width: 620px) {
-  #desk[data-screen='menu'] header {
-    gap: 7px;
-    letter-spacing: 0.5px;
-  }
-  #desk[data-screen='menu'] header b {
-    letter-spacing: 1px;
-    margin: 0;
-  }
-  #desk[data-screen='menu'] header :is(b + span, strong) {
-    display: none;
-  }
-  #desk[data-screen='menu'] #panel .nav button:not(.featured) {
-    font-size: clamp(14px, 4.2vw, 17px);
-    letter-spacing: 0.4px;
-    padding-inline: 6px;
-    gap: 5px;
-  }
-  #desk[data-screen='menu'] .nav button em {
-    font-size: 10px;
-    letter-spacing: 0;
-  }
-  #desk[data-screen='menu'] #panel .nav .featured em {
-    font-size: 12px;
-  }
+.rooms .featured svg, .rooms .featured em {
+  color: inherit;
 }
-@media (max-width: 359px) {
-  #desk[data-screen='menu'] .rooms button:has(em) svg {
-    display: none;
-  }
+.rooms .featured em {
+  font-size: clamp(12px, 3cqi, 16px);
+}
+.utilities button {
+  justify-content: center;
+  background: #08121ceb;
+  border-color: #c3def355;
+}
+.utilities button svg {
+  color: #ffad77;
+}
+.rooms button:is(:hover, :focus-visible) {
+  border-color: #ffb580;
+  background: #244056;
+}
+.rooms .featured:is(:hover, :focus-visible) {
+  background: #ffbc8f;
+}
+.rooms button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+@container (max-width: 389px) {
+  .rooms button {padding-inline: 6px; gap: 5px; letter-spacing: .01em}
+  .rooms button:not(.featured) em {font-size: 9px}
+}
+@container (max-width: 336px) {
+  .rooms button:not(.featured) {font-size: 15px; gap: 4px}
+  .rooms button:not(.featured) svg {width: 15px}
+}
+@container (max-width: 316px) {
+  .rooms button:not(.featured) svg {display: none}
+}
+@container (max-height: 563px) {
+  .title {width: min(65%, 43cqh); margin-bottom: 2cqh}
+  .title small {display: none}
+  .nav {--space: 4px; gap: 9px; --row: clamp(38px, 8cqh, 44px)}
+}
+@container (max-height: 460px) {
+  .title {width: 35cqh; margin-bottom: 6px}
+  .nav {--row: 38px; gap: 6px}
+  .rooms h2 {line-height: 1}
+}
+@container (max-height: 430px) and (orientation: portrait) {
+  .maps h2 {display: none}
+  .rooms .featured {height: var(--row)}
 }
 @media (orientation: portrait) {
+  #desk[data-screen='menu'] {
+    background-image: linear-gradient(#020b17af, #07162683 32%, #020a15d9), url(title.webp);
+  }
   #desk[data-screen='menu'] #panel {
     justify-self: center;
+    width: min(100%, 510px);
   }
-  #desk[data-screen='menu'] #panel .nav button:not(.featured) {
-    height: clamp(40px, 6vh, 55px);
-  }
-  #desk[data-screen='menu'] #panel .title {
-    width: min(88%, 42vh);
-  }
-  #desk[data-screen='menu'] footer {
-    min-height: 45px;
-  }
-  #desk[data-screen='menu'] #careerCard {
-    display: none;
-  }
+  #desk[data-screen='menu'] #careerCard {display: none}
 }
-@media (max-height: 690px) and (orientation: landscape) {
-  #desk[data-screen='menu'] #panel .title {
-    width: 38vh;
-    margin-bottom: 2vh;
-  }
-  #desk[data-screen='menu'] #panel .title small {
-    font-size: 14px;
-    margin-bottom: 5px;
-  }
-  #desk[data-screen='menu'] footer > span {
-    display: none;
-  }
+@media (max-width: 620px) {
+  #desk[data-screen='menu'] header {gap: 7px; letter-spacing: .5px}
+  #desk[data-screen='menu'] header b {letter-spacing: 1px; margin: 0}
+  #desk[data-screen='menu'] header :is(b + span, strong) {display: none}
 }
-@media (max-height: 550px) and (orientation: portrait) {
-  #desk[data-screen='menu']:not(.sheet) {
+@media (max-height: 660px) {
+  #desk[data-screen='menu'] :is(header, footer, #careerCard) {display: none}
+  #desk[data-screen='menu'] {
     padding-block: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-bottom));
-    gap: 4px;
-  }
-  #desk[data-screen='menu'] header,
-  #desk[data-screen='menu'] #panel .title small {
-    display: none;
-  }
-  #desk[data-screen='menu'] #panel .title {
-    width: 30vh;
-    margin-bottom: 5px;
-  }
-  #desk[data-screen='menu'] :is(.rooms, .nav) {
-    gap: 4px;
-  }
-  #desk[data-screen='menu'] footer {
-    min-height: 62px;
+    gap: 0;
   }
 }
-@media (pointer: coarse) and (orientation: portrait) {
-  #desk[data-screen='menu']:not(.sheet):has(~ #goFull:not([hidden])) {
+@media (pointer: coarse) {
+  #desk[data-screen='menu']:where(:has(~ :is(#addSiege, #goFull):not([hidden]))) {
     grid-template-rows: auto minmax(0, 1fr) 62px;
   }
 }
-@media (max-width: 539px) and (orientation: landscape) {
-  #desk[data-screen='menu'] #panel .nav :is(em, svg) {
-    display: none;
+/* Short windows use five rows below the title and device actions. */
+@media (max-height: 660px) and (orientation: landscape) {
+  #desk[data-screen='menu'] {
+    --gap: 4vw;
+    --rail: clamp(44px, 16dvh, 84px);
+    background-image: linear-gradient(#020b17a6, #020a15b3), url(title.webp);
+    grid-template-rows: var(--rail) minmax(0, 1fr);
+    justify-items: center;
   }
-}
-@media (max-height: 540px) and (orientation: landscape) {
-  #desk[data-screen='menu']:not(.sheet) {
-    display: flex;
+  #desk[data-screen='menu'] #panel {
+    width: min(100%, 960px);
+    display: block;
+    grid-row: 1 / -1;
+  }
+  .title {
+    display: grid;
     align-items: center;
-    padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+    width: min(32%, 44dvh, 244px);
+    height: var(--rail);
+    margin: 0;
   }
-  #desk[data-screen='menu'] :is(header,footer) {
-    display: none;
-  }
-  #desk[data-screen='menu']:not(.sheet) #panel {
-    width: min(100%, 760px);
-  }
-  #desk[data-screen='menu'] #panel .title {
-    width: min(42vh, 194px);
-    margin-bottom: 10px;
-  }
-  #desk[data-screen='menu'] #panel .title small {
-    display: none;
-  }
-  #desk[data-screen='menu'] #panel .nav {
+  .title small {display: none}
+  .nav {
+    --space: clamp(4px, 1.4cqh, 9px);
+    --row: min(80px, (100cqh - var(--rail) - 22px - 5 * var(--space)) / 5);
+    grid-template-areas: 'maps modes play' 'maps tools tools';
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    gap: var(--space) clamp(7px, 1.8cqi, 22px);
   }
-  #desk[data-screen='menu'] #panel .nav .rooms {
-    display: contents;
+  .nav:has(#defenceModes[hidden]) {
+    grid-template-areas: 'maps play' 'maps tools';
+    grid-template-columns: 1fr 1.35fr;
   }
-  #desk[data-screen='menu'] #panel .nav :is(button.featured, .rooms button) {
-    grid-column: auto;
-    height: clamp(40px, 14vh, 57px);
-    font-size: clamp(14px, 2.55vw, 18px);
-    padding-inline: 8px;
-    gap: 6px;
-    letter-spacing: .4px;
+  .rooms {grid-template-columns: minmax(0, 1fr)}
+  .maps {grid-area: maps}
+  #defenceModes {grid-area: modes}
+  .matches {grid-area: play}
+  .utilities {
+    grid-area: tools;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(7px, 1.8cqi, 22px);
   }
-  #desk[data-screen='menu'] #panel .nav .featured em {
-    display: none;
+  .maps h2 {display: flex}
+  .rooms h2 {height: 20px; font-size: clamp(10px, 1.5cqi, 13px)}
+  .rooms button, .rooms .featured {
+    height: max(36px, var(--row));
+    font-size: clamp(15px, 2.5cqi, 22px);
+    padding-inline: clamp(6px, 1.6cqi, 15px);
+    gap: clamp(4px, 1cqi, 10px);
   }
-  body:has(#desk[data-screen='menu']) #goFull {
-    bottom: auto;
-    top: max(6px, env(safe-area-inset-top));
-    height: 38px;
-  }
+  .rooms button em, .rooms .featured em {font-size: clamp(9px, 1.4cqi, 13px)}
+}
+@container (min-aspect-ratio: 1) and (max-width: 670px) {
+  .rooms .featured em {display: none}
+}
+@container (min-aspect-ratio: 1) and (max-width: 500px) {
+  .rooms button em, .rooms button svg {display: none}
 }
 
 /* Private rooms and local play. Tall content scrolls in the panel only. */
@@ -1847,19 +1823,6 @@ button.primary:disabled {
   }
 }
 
-@media (orientation: portrait) and (max-height: 650px) {
-  #desk[data-screen='menu'] #panel .title {
-    width: min(75%, 34vh);
-    margin-bottom: 10px;
-  }
-  #desk[data-screen='menu'] #panel .title small {
-    display: none;
-  }
-  #desk[data-screen='menu'] #panel .nav,
-  #desk[data-screen='menu'] .nav .rooms {
-    gap: 4px;
-  }
-}
 #desk.sheet[data-screen] #panel :is(#editSetup, #edit) em {
   min-width: 0;
   flex: 1;

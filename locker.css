@@ -1287,3 +1287,27 @@ body.inLocker > :not(#world, #locker) {
     animation: none !important;
   }
 }
+
+#locker #testReload[hidden] {
+  display: none;
+}
+@media (max-width: 1024px), (max-height: 560px) {
+  #locker #testReload {
+    width: 44px;
+    flex: none;
+    padding: 0;
+    justify-content: center;
+  }
+  #testReload span,
+  #testReload kbd {
+    display: none;
+  }
+}
+@media (max-width: 355px), (min-width: 501px) and (max-width: 600px) and (max-height: 560px) {
+  #locker #testReload:not([hidden]) ~ #testFire {
+    padding: 0 7px;
+  }
+  #locker #testReload:not([hidden]) ~ #testFire svg {
+    display: none;
+  }
+}
