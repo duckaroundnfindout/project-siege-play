@@ -15,4 +15,6 @@ A tactical first-person shooter that runs in your browser. There is nothing to i
 
 Use a mouse and keyboard, a controller or touch controls. Turn phones sideways to play. The game needs WebGL 2 and hardware acceleration. If it runs slowly, lower the graphics quality in the menu.
 
+**Crouch and move.** Hold Ctrl with W to move forward or Q to lean left. On supported desktop browsers, let Siege enter fullscreen and allow keyboard capture if prompted. Escape stays available. To restore capture after leaving fullscreen, use **Settings → Graphics → Enter full screen** and resume. **Settings → Controls → Browser shortcuts** turns automatic capture on or off. Your browser or operating system may reserve some shortcuts.
+
 This repository holds only the compiled game. Solo play runs entirely on your own computer. Online play connects you directly to your friends, so you can see each other's network address. A free outside service, PeerJS, introduces the players, and a Google server helps each browser find its public address. There is no relay, so some networks cannot connect. Recording and texture credits are in [`audio/LICENSE.txt`](audio/LICENSE.txt) and [`district-credits.txt`](district-credits.txt).
