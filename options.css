@@ -301,35 +301,6 @@ body:has(#sheet[open]) :is(#desk.sheet, #desk[data-screen=menu] > *, #staging, #
   margin: 0;
   font: 800 25px/1.1 Barlow;
 }
-#desk #careerCard {
-  position: absolute;
-  right: var(--gap);
-  bottom: 13vh;
-  width: 290px;
-  height: auto;
-  padding: 10px 14px 10px 10px;
-  gap: 14px;
-  background: #0a0e11d9;
-  border: 0;
-  text-transform: none;
-  letter-spacing: 0;
-}
-#careerCard .who {
-  flex: 1;
-}
-#careerCard strong {
-  display: block;
-  font: 600 21px/1.1 Barlow;
-}
-#careerCard small {
-  font: 12px system-ui;
-  color: #c0c9ca;
-}
-#careerCard .level {
-  min-width: 48px;
-  height: 48px;
-  font-size: 28px;
-}
 #promotion {
   position: fixed;
   z-index: 30;
@@ -353,11 +324,6 @@ body:has(#sheet[open]) :is(#desk.sheet, #desk[data-screen=menu] > *, #staging, #
 @keyframes promoted {
   0%, 100% { opacity: 0 }
   7%, 86% { opacity: 1 }
-}
-@media (max-width: 900px), (max-height: 600px) {
-  #desk #careerCard {
-    display: none;
-  }
 }
 @media (max-width: 520px) {
   .sheetBody, #sheet header { padding-inline: 16px }

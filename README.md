@@ -4,6 +4,9 @@ A tactical first-person shooter that runs in your browser. Play in a tab or add 
 
 **[Play now](https://duckaroundnfindout.github.io/project-siege-play/)**
 
+- **Neon District.** Fight a 32 vs 32 battle across a mountain city. Cut a zipline, break through the shops or bring the elevated railway down.
+- **Cinder.** Flank through the inns in an 8 vs 8 match. Shoot valves to release steam and look for trails left by moving players.
+- **Operator.** Rotate your character in the hangar, change your uniform and gear, and save your loadout on this device.
 - **Glasshouse.** Shoot the orange locks to drop suspended gardens. When the dome fails, slide across the frozen channels.
 - **Stage 17.** Shoot the red targets to open six shortcuts through a working film backlot. Both sides can use each new route.
 - **Loadout.** Try the AS VAL, Vector and SVD on the workshop bench.

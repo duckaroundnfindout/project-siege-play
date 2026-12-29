@@ -992,8 +992,7 @@ body:has(#command:not([hidden]), #results:not([hidden])) #goFull {
 @media (pointer: coarse) and (max-height: 660px) and (orientation: landscape) {
   body:has(#desk[data-screen='menu']) #goFull,
   body:has(#desk[data-screen='menu']:not([hidden])):not(.arranging, .inLocker) #addSiege:not([hidden]) {
-    top: calc(max(6px, env(safe-area-inset-top)) + clamp(22px, 8dvh, 42px) - 19px);
-    bottom: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
     height: 38px;
   }
 }

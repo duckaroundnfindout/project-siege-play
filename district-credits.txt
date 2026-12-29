@@ -4,6 +4,11 @@ district-base.jpg and district-normal.jpg are recompressed 2K diffuse and 1K Ope
 
 The following are all from Poly Haven, CC0, at https://polyhaven.com/a/<id>.
 
+Neon District retaining walls, concrete and render:
+Stone Wall 05 by Charlotte Baglioni (stone_wall_05)
+Concrete Wall 009 by Charlotte Baglioni (concrete_wall_009)
+Concrete Wall 007 by Charlotte Baglioni, Dario Barresi and Rico Cilliers (concrete_wall_007)
+
 Wall scans, baked into facade-*.webp, relief-*.webp, shops.webp and the skip in fittings-*.webp by art/facade.py, art/shops.py and art/streetkit.py:
 Corrugated Iron 02 by Jenelle van Heerden, Sergej Majboroda (corrugated_iron_02)
 Granite Tile by Charlotte Baglioni (granite_tile)
